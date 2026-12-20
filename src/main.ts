@@ -131,6 +131,7 @@ app.innerHTML = `
         <a href="#/municipalities">自治体データ</a>
         <a href="#/public-comments">意見募集（実データ）</a>
         <a href="#/civic-data">結果公示・統計（実データ）</a>
+        <a href="#/analysis">分析ダッシュボード</a>
         <a href="#/services">行政サービス</a>
         <a href="#/volunteers">ボランティア・イベント</a>
         <a href="#/projects">地域プロジェクト</a>
@@ -200,6 +201,7 @@ function renderHome(): void {
     ['自治体データ（実データ）', '全国1,965団体のコード・オープンデータ窓口を検索', '#/municipalities'],
     ['意見募集（実データ）', 'e-Govパブリック・コメント79件を締切順に検索', '#/public-comments'],
     ['結果公示・統計・カタログ（実データ）', '結果公示215件、公式統計13指標、データセット58件を検索', '#/civic-data'],
+    ['分析ダッシュボード', '公式実データの集計（カテゴリー・所管・掲載率・統計最新値）', '#/analysis'],
     ['行政サービス・意見募集', '制度・パブリックコメント検索', '#/services'],
     ['ボランティア・地域イベント', '市民活動への参加', '#/volunteers'],
     ['地域プロジェクト', '課題解決活動の管理', '#/projects'],
@@ -437,11 +439,15 @@ function renderMunicipalities(): void {
   const tableWrap = el('div', 'table-wrap');
   const moreBtn = el('button', 'button secondary', 'さらに表示');
   moreBtn.type = 'button';
+  const csvBtn = el('button', 'button secondary', '絞り込み結果をCSVで保存');
+  csvBtn.type = 'button';
   const metaSlot = el('div', '');
-  page.append(status, controls, count, tableWrap, moreBtn, metaSlot);
+  page.append(status, controls, count, tableWrap, moreBtn, csvBtn, metaSlot);
   root.replaceChildren(page);
 
   let rows: MuniRow[] = [];
+  let lastFiltered: MuniRow[] = [];
+  let fetchedDate = '';
   let shown = 200;
   const draw = () => {
     const q = search.value.trim();
@@ -453,6 +459,7 @@ function renderMunicipalities(): void {
       if (q && !name.includes(q) && !kana.includes(q) && !code.includes(q) && !pref.includes(q)) return false;
       return true;
     });
+    lastFiltered = filtered;
     count.textContent = `該当 ${filtered.length.toLocaleString()} 件（全 ${rows.length.toLocaleString()} 件中）／${Math.min(shown, filtered.length).toLocaleString()} 件を表示`;
     const table = el('table', 'data-table');
     const thead = el('thead', '');
@@ -489,10 +496,24 @@ function renderMunicipalities(): void {
     input.addEventListener('change', () => { shown = 200; draw(); });
   }
   moreBtn.addEventListener('click', () => { shown += 400; draw(); });
+  csvBtn.addEventListener('click', () => {
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const lines = [['団体コード', '都道府県', '市区町村名', 'カナ', '区分', 'オープンデータ関連サイト', '関連サイト2', '出典', '取得日'].join(',')];
+    for (const [code, name, kana, url, url2] of lastFiltered) {
+      lines.push([code, PREFECTURES[Number(code.slice(0, 2)) - 1] ?? '未確認', name, kana, muniType(code, name), url ?? '未掲載（未確認）', url2 ?? '', '総務省コード／デジタル庁オープンデータ取組済自治体一覧（PDL1.0）', fetchedDate].map(esc).join(','));
+    }
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = el('a', '');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'japan-civic-connect-municipalities.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
 
   Promise.all([fetchJson<MuniFile>('data/municipalities-1.json'), fetchJson<MuniFile>('data/municipalities-2.json')])
     .then(([a, b]) => {
       rows = [...a.items, ...b.items];
+      fetchedDate = a.meta.fetched;
       status.textContent = `実データ ${rows.length.toLocaleString()} 件を読み込みました（取得日：${a.meta.fetched}）。`;
       metaSlot.replaceChildren(sourceBox(a.meta));
       draw();
@@ -600,10 +621,19 @@ function renderCivicData(): void {
   const pcSearch = el('input', 'input');
   pcSearch.placeholder = '案件名・所管省庁・カテゴリー・案件番号で検索';
   pcSearch.setAttribute('aria-label', '結果公示案件を検索');
+  const pcControls = el('div', 'row');
+  const pcCatSel = el('select', 'input inline-input');
+  pcCatSel.setAttribute('aria-label', '結果公示カテゴリーで絞り込み');
+  const pcSortSel = el('select', 'input inline-input');
+  pcSortSel.setAttribute('aria-label', '結果公示の並び順');
+  for (const [value, label] of [['date', '結果公示日が新しい順'], ['opinions-desc', '提出意見数が多い順'], ['opinions-asc', '提出意見数が少ない順']] as Array<[string, string]>) {
+    const opt = el('option', '', label); opt.value = value; pcSortSel.append(opt);
+  }
+  pcControls.append(pcCatSel, pcSortSel);
   const pcCount = el('p', 'meta', '');
   const pcList = el('div', 'card-grid');
   const pcMeta = el('div', '');
-  page.append(pcSearch, pcCount, pcList, pcMeta);
+  page.append(pcSearch, pcControls, pcCount, pcList, pcMeta);
 
   // 公式統計
   page.append(el('h2', '', '市民参加・地域社会の公式統計（13指標・7,524件）'));
@@ -627,8 +657,11 @@ function renderCivicData(): void {
   let pcItems: PcResult[] = [];
   const drawPc = () => {
     const q = pcSearch.value.trim();
-    const filtered = pcItems.filter((i) => !q || i.title.includes(q) || i.ministry.includes(q) || i.category.includes(q) || i.id.includes(q));
-    pcCount.textContent = `該当 ${filtered.length.toLocaleString()} 件（掲載 ${pcItems.length.toLocaleString()} 件中、結果公示日が新しい順）`;
+    const filtered = pcItems.filter((i) => (!pcCatSel.value || i.category === pcCatSel.value) && (!q || i.title.includes(q) || i.ministry.includes(q) || i.category.includes(q) || i.id.includes(q)));
+    if (pcSortSel.value === 'opinions-desc') filtered.sort((a, b) => (b.opinions ?? -1) - (a.opinions ?? -1));
+    else if (pcSortSel.value === 'opinions-asc') filtered.sort((a, b) => (a.opinions ?? Number.MAX_SAFE_INTEGER) - (b.opinions ?? Number.MAX_SAFE_INTEGER));
+    else filtered.sort((a, b) => b.resultDate.localeCompare(a.resultDate));
+    pcCount.textContent = `該当 ${filtered.length.toLocaleString()} 件（掲載 ${pcItems.length.toLocaleString()} 件中）`;
     pcList.replaceChildren();
     for (const item of filtered.slice(0, 100)) {
       const card = el('article', 'card');
@@ -647,6 +680,8 @@ function renderCivicData(): void {
     if (!filtered.length) pcList.append(el('p', '', '該当する結果公示案件がありません。'));
   };
   pcSearch.addEventListener('input', drawPc);
+  pcCatSel.addEventListener('change', drawPc);
+  pcSortSel.addEventListener('change', drawPc);
 
   let statsData: CivicStatsFile | null = null;
   const drawStat = () => {
@@ -704,6 +739,10 @@ function renderCivicData(): void {
     fetchJson<CatalogFile>('data/datagojp-catalog.json'),
   ]).then(([pc, stats, cat]) => {
     pcItems = pc.items;
+    const allPcCat = el('option', '', 'すべてのカテゴリー'); allPcCat.value = ''; pcCatSel.append(allPcCat);
+    for (const cat of [...new Set(pcItems.map((i) => i.category))].sort()) {
+      const opt = el('option', '', cat); opt.value = cat; pcCatSel.append(opt);
+    }
     pcMeta.replaceChildren(sourceBox(pc.meta));
     drawPc();
     statsData = stats;
@@ -723,6 +762,120 @@ function renderCivicData(): void {
   });
 }
 
+
+// ===== 分析ダッシュボード（掲載中の公式実データの集計のみ） =====
+function barRow(label: string, value: number, max: number, valueLabel: string): HTMLElement {
+  const row = el('div', 'bar-row');
+  const track = el('div', 'bar-track');
+  const fill = el('div', 'bar-fill');
+  fill.style.width = `${max > 0 ? Math.max(2, Math.round((value / max) * 100)) : 0}%`;
+  track.append(fill);
+  row.append(el('span', 'bar-label', label), track, el('span', 'bar-value', valueLabel));
+  return row;
+}
+
+function renderAnalysis(): void {
+  const page = el('section', '');
+  page.append(el('h1', '', '分析ダッシュボード（公式実データの集計）'), notice(),
+    el('p', '', '本サイトに掲載中の公式・公開データ（2026年12月20日取得）を集計したものです。パブリック・コメントの件数・提出意見数は、住民全体の意思や賛否、問題の発生件数を表すものではありません。オープンデータ掲載率は一覧への掲載割合であり、自治体の取組の有無や優劣を断定しません。'));
+  const status = el('p', 'meta', '実データを読み込み中です…');
+  const body = el('div', '');
+  page.append(status, body);
+  root.replaceChildren(page);
+
+  Promise.all([
+    fetchJson<PcResultFile>('data/public-comment-results.json'),
+    fetchJson<CivicStatsFile>('data/civic-statistics.json'),
+  ]).then(([pc, stats]) => {
+    const totalOpinions = pc.items.reduce((sum, i) => sum + (i.opinions ?? 0), 0);
+    const summary = el('div', 'card-grid');
+    for (const [value, label] of [
+      [`${pc.items.length.toLocaleString()}件`, '結果公示案件（掲載分）'],
+      [`${totalOpinions.toLocaleString()}件`, '提出意見数の合計（掲載分・賛否ではない）'],
+      [`${new Set(pc.items.map((i) => i.category)).size}分類`, '結果公示カテゴリー数'],
+      ['80.1%', 'オープンデータ取組済一覧への掲載率（1,573／1,965団体）'],
+    ] as Array<[string, string]>) {
+      const card = el('article', 'card stat-card');
+      card.append(el('p', 'stat-value', value), el('p', 'stat-label', label));
+      summary.append(card);
+    }
+    body.append(summary);
+
+    const aggregate = (key: (i: PcResult) => string) => {
+      const map = new Map<string, { count: number; opinions: number }>();
+      for (const item of pc.items) {
+        const k = key(item) || 'データなし';
+        const cur = map.get(k) ?? { count: 0, opinions: 0 };
+        cur.count += 1; cur.opinions += item.opinions ?? 0;
+        map.set(k, cur);
+      }
+      return [...map.entries()].sort((a, b) => b[1].count - a[1].count || b[1].opinions - a[1].opinions);
+    };
+    const addBars = (title: string, rows: Array<[string, { count: number; opinions: number }]>, note: string) => {
+      const card = el('div', 'card');
+      card.append(el('h2', '', title), el('p', 'meta', note));
+      const top = rows.slice(0, 10);
+      const max = top[0]?.[1].count ?? 0;
+      for (const [label, v] of top) {
+        card.append(barRow(label, v.count, max, `${v.count}件／意見${v.opinions.toLocaleString()}件`));
+      }
+      body.append(card);
+    };
+    addBars('結果公示：カテゴリー別 上位10', aggregate((i) => i.category), '出典：e-Govパブリック・コメント結果公示RSS（PDL1.0、2026年12月20日取得、掲載215件の集計）');
+    addBars('結果公示：所管別 上位10', aggregate((i) => i.ministry), '出典：同上。所管名はRSS掲載表記のまま集計しています。');
+
+    const topCard = el('div', 'card');
+    topCard.append(el('h2', '', '提出意見数が多い結果公示案件 上位5'),
+      el('p', 'meta', '意見数の多さは関心の目安であり、賛成・反対の内訳や住民全体の意思ではありません。内容は公式ページで確認してください。'));
+    for (const item of [...pc.items].sort((a, b) => (b.opinions ?? 0) - (a.opinions ?? 0)).slice(0, 5)) {
+      const row = el('div', 'row task-row');
+      const link = el('a', 'button secondary', '公式ページ');
+      link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      row.append(el('span', '', `${item.title}（${item.category}／提出意見${(item.opinions ?? 0).toLocaleString()}件）`), link);
+      topCard.append(row);
+    }
+    body.append(topCard);
+
+    const coverage = PREFECTURES.map((pref, i) => {
+      const [total, listed] = REGION_STATS[i] ?? [0, 0];
+      return { pref, total, listed, rate: total ? (listed / total) * 100 : 0 };
+    }).sort((a, b) => b.rate - a.rate || b.listed - a.listed);
+    const covCard = el('div', 'card');
+    covCard.append(el('h2', '', 'オープンデータ取組済一覧への掲載率：都道府県別 上位10・下位10'),
+      el('p', 'meta', '出典：総務省団体コード（令和6年1月1日現在）とデジタル庁「オープンデータ取組済自治体一覧」（2025年10月31日版）の統合集計。未掲載は取組なしを意味しません（未確認）。'));
+    for (const row of [...coverage.slice(0, 10), ...coverage.slice(-10)]) {
+      covCard.append(barRow(row.pref, row.rate, 100, `${row.rate.toFixed(1)}%（${row.listed}／${row.total}団体）`));
+    }
+    body.append(covCard);
+
+    const statCard = el('div', 'card');
+    statCard.append(el('h2', '', '市民参加・地域社会の公式統計：全国の最新値'),
+      el('p', 'meta', '出典：統計ダッシュボード（e-Stat利用規約）。指標ごとに最新年が異なります。欠損年は飛ばし、データのある最新年を表示します。'));
+    const table = el('table', 'data-table');
+    const thead = el('thead', '');
+    const hrow = el('tr', '');
+    for (const h of ['指標', '出典統計', '最新年', '全国値']) hrow.append(el('th', '', h));
+    thead.append(hrow);
+    const tbody = el('tbody', '');
+    for (const ind of stats.indicators) {
+      let idx = -1;
+      ind.national.forEach((v, i) => { if (v !== null) idx = i; });
+      const tr = el('tr', '');
+      tr.append(el('td', '', ind.name), el('td', '', ind.stat),
+        el('td', '', idx >= 0 ? `${ind.years[idx]}年` : 'データなし'),
+        el('td', '', idx >= 0 ? (ind.national[idx] as number).toLocaleString() : 'データなし'));
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    const wrap = el('div', 'table-wrap');
+    wrap.append(table);
+    statCard.append(wrap);
+    body.append(statCard);
+    status.textContent = `集計対象：結果公示${pc.items.length.toLocaleString()}件・公式統計${stats.indicators.length}指標・自治体1,965団体（取得日：2026-12-20）。`;
+  }).catch(() => {
+    status.textContent = '実データの読み込みに失敗しました（未取得）。公式ページで確認してください。';
+  });
+}
 
 function renderSources(): void {
   const page = el('section', '');
@@ -751,6 +904,7 @@ function route(): void {
   else if (hash.startsWith('#/municipalities')) renderMunicipalities();
   else if (hash.startsWith('#/public-comments')) renderPublicComments();
   else if (hash.startsWith('#/civic-data')) renderCivicData();
+  else if (hash.startsWith('#/analysis')) renderAnalysis();
   else if (hash.startsWith('#/services')) renderServices();
   else if (hash.startsWith('#/volunteers')) renderVolunteers();
   else if (hash.startsWith('#/projects')) renderProjects();
