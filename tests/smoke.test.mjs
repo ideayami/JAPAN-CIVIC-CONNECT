@@ -27,3 +27,16 @@ test('追加実データUIと出典表示がある', () => {
   assert.match(main, /215件/);
   assert.match(main, /7,524/);
 });
+
+test('分析ダッシュボードと集計の注意表示がある', () => {
+  assert.match(main, /#\/analysis/);
+  assert.match(main, /分析ダッシュボード/);
+  assert.match(main, /住民全体の意思/);
+  assert.match(main, /80\.1%/);
+});
+test('結果公示フィルター・並び替えと自治体CSVがある', () => {
+  assert.match(main, /opinions-desc/);
+  assert.match(main, /すべてのカテゴリー/);
+  assert.match(main, /japan-civic-connect-municipalities\.csv/);
+  assert.match(main, /絞り込み結果をCSVで保存/);
+});
