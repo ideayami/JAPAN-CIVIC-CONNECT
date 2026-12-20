@@ -32,6 +32,11 @@ app.innerHTML = `
         <a href="#/categories">課題分類</a>
         <a href="#/post">課題メモ</a>
         <a href="#/regions">地域別</a>
+        <a href="#/services">行政サービス</a>
+        <a href="#/volunteers">ボランティア・イベント</a>
+        <a href="#/projects">地域プロジェクト</a>
+        <a href="#/solutions">解決事例</a>
+        <a href="#/ai">AI市民案内</a>
         <a href="#/sources">データソース</a>
         <a href="#/about">運用方針</a>
       </nav>
@@ -78,6 +83,11 @@ function renderHome(): void {
     ['課題分類一覧', '防災・交通・福祉・環境など', '#/categories'],
     ['課題メモ', '地域課題を記録（このブラウザ内）', '#/post'],
     ['地域別課題情報', '47都道府県の地域課題', '#/regions'],
+    ['行政サービス・意見募集', '制度・パブリックコメント検索', '#/services'],
+    ['ボランティア・地域イベント', '市民活動への参加', '#/volunteers'],
+    ['地域プロジェクト', '課題解決活動の管理', '#/projects'],
+    ['解決事例データベース', '全国の地域課題解決事例', '#/solutions'],
+    ['AI市民案内', '課題整理・提案・行政情報案内', '#/ai'],
     ['データソース', '公的情報源と利用条件', '#/sources'],
     ['運用方針', '中立性と無料運用', '#/about'],
   ];
@@ -197,6 +207,35 @@ function renderRegions(): void {
   root.replaceChildren(page);
 }
 
+
+function categoryPage(title: string, lead: string, items: string[]): void {
+  const page = el('section', '');
+  page.append(el('h1', '', title), notice(), el('p', '', lead));
+  const grid = el('div', 'card-grid');
+  for (const item of items) {
+    const card = el('article', 'card');
+    card.append(el('h3', '', item), el('p', '', '情報：未取得（公式ページで確認）'), el('p', 'meta', '出典・更新日は公式情報で確認してください。'));
+    grid.append(card);
+  }
+  page.append(grid, sourceCards());
+  root.replaceChildren(page);
+}
+function renderServices(): void {
+  categoryPage('行政サービス・意見募集検索', '制度の対象者・申請期限・必要書類・利用条件は公式情報を確認してください。AIが利用資格を確定しません。正式な提出は各機関の指定する公式手続きで行います。', ['行政サービス','補助金・助成金','子育て支援','高齢者支援','福祉サービス','パブリックコメント','住民説明会','行政相談窓口']);
+}
+function renderVolunteers(): void {
+  categoryPage('ボランティア・地域イベント検索', '未成年者の参加、災害ボランティア、専門的な支援活動は主催者の安全管理や参加条件を確認してください。', ['防災・災害復興','子ども・教育支援','高齢者・障害者支援','環境保全・清掃活動','地域イベント','文化財保護','農業支援','国際交流']);
+}
+function renderProjects(): void {
+  categoryPage('地域プロジェクト管理', '自治体から公式回答がない場合、プラットフォーム側が勝手に行政の対応状況を確定しません。', ['地域の公園再生','空き家の活用','地域交通の改善','子どもの居場所づくり','商店街活性化','防災体制の強化','地域デジタル化','高齢者の生活支援']);
+}
+function renderSolutions(): void {
+  categoryPage('地域課題の解決事例データベース', '出典が確認できない情報を事実として提示しません。他地域での応用可能性は条件とともに確認してください。', ['課題の内容','解決方法','実施主体','必要な資源','成果','継続課題','参考制度','類似事例']);
+}
+function renderAi(): void {
+  categoryPage('AI市民案内', 'AIは課題整理、提案作成、行政情報案内、意見分析を補助します。行政の正式回答を捏造せず、住民全体の意思を断定せず、政治的思想を推定しません。', ['AI CIVIC ASSISTANT','AI CIVIC ISSUE ANALYZER','AI PROPOSAL ASSISTANT','AI PUBLIC SERVICE NAVIGATOR','AI CIVIC SENTIMENT ANALYZER','AI REGIONAL PROJECT PLANNER','AI CIVIC KNOWLEDGE ASSISTANT','AI CIVIC ACCESSIBILITY ASSISTANT']);
+}
+
 function renderSources(): void {
   const page = el('section', '');
   page.append(el('h1', '', 'データソース・更新状況'), notice(),
@@ -220,6 +259,11 @@ function route(): void {
   else if (hash.startsWith('#/categories')) renderCategories();
   else if (hash.startsWith('#/post')) renderPost();
   else if (hash.startsWith('#/regions')) renderRegions();
+  else if (hash.startsWith('#/services')) renderServices();
+  else if (hash.startsWith('#/volunteers')) renderVolunteers();
+  else if (hash.startsWith('#/projects')) renderProjects();
+  else if (hash.startsWith('#/solutions')) renderSolutions();
+  else if (hash.startsWith('#/ai')) renderAi();
   else if (hash.startsWith('#/sources')) renderSources();
   else if (hash.startsWith('#/about')) renderAbout();
   else renderHome();
