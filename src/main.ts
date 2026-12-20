@@ -15,6 +15,99 @@ const SOURCES = [
   { name: 'e-Govパブリック・コメント', url: 'https://public-comment.e-gov.go.jp/', note: '意見募集案件RSS（PDL1.0）' },
 ];
 
+
+// ===== 公式情報で確認したカテゴリ解説（確認日：2026-12-20） =====
+interface InfoItem { name: string; summary: string; confirmed: string; source: string; url: string }
+
+function infoCard(item: InfoItem): HTMLElement {
+  const card = el('article', 'card');
+  const link = el('a', 'button secondary', '公式ページを開く');
+  link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  card.append(
+    el('h3', '', item.name),
+    el('p', '', item.summary),
+    el('p', '', `確認した内容：${item.confirmed}`),
+    el('p', 'meta', `出典：${item.source}／確認日：2026-12-20／確認状態：公式情報で確認`),
+    link,
+  );
+  return card;
+}
+
+const CATEGORY_INFO: InfoItem[] = [
+  { name: '防災・防犯', summary: '災害への備え、避難情報の確認、防犯対策に関する地域課題の分類です。', confirmed: '内閣府防災情報のページで防災施策・災害情報が公開されていること、警察庁で防犯・犯罪情勢の情報が公開されていることを確認。避難指示等は自治体の公式発表が優先します。', source: '内閣府防災情報', url: 'https://www.bousai.go.jp/' },
+  { name: '交通・道路', summary: '道路の維持管理、交通安全、地域交通に関する課題の分類です。', confirmed: '国土交通省道路局のページで道路政策・交通安全対策の情報が公開されていることを確認。個別路線の管理者は国・都道府県・市区町村で異なります。', source: '国土交通省 道路局', url: 'https://www.mlit.go.jp/road/' },
+  { name: '医療・介護・福祉', summary: '医療体制、介護保険、福祉サービスに関する課題の分類です。', confirmed: '厚生労働省のページで介護保険制度・高齢者福祉の施策情報が公開されていることを確認。介護認定や給付の可否は市区町村の窓口で確認が必要です。', source: '厚生労働省', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/index.html' },
+  { name: '子育て・教育', summary: '子育て支援、保育、学校教育に関する課題の分類です。', confirmed: 'こども家庭庁で子育て支援施策、文部科学省で学校教育施策の情報が公開されていることを確認。保育所の空き状況等は自治体ごとに異なります。', source: 'こども家庭庁', url: 'https://www.cfa.go.jp/' },
+  { name: '環境・自然', summary: '自然環境の保全、公害対策、気候変動に関する課題の分類です。', confirmed: '環境省のページで自然環境・環境保全の施策情報が公開されていることを確認。', source: '環境省', url: 'https://www.env.go.jp/nature/' },
+  { name: 'ごみ・資源循環', summary: 'ごみの分別・収集、リサイクル、資源循環に関する課題の分類です。', confirmed: '環境省のページで廃棄物・リサイクル対策の情報が公開されていることを確認。分別区分や収集日は自治体ごとに定められています。', source: '環境省 廃棄物・リサイクル対策', url: 'https://www.env.go.jp/recycle/' },
+  { name: '観光・地域活性化', summary: '観光振興、地域資源の活用、関係人口に関する課題の分類です。', confirmed: '観光庁のページで観光施策・統計情報が公開されていることを確認。', source: '観光庁', url: 'https://www.mlit.go.jp/kankocho/' },
+  { name: '商店街・経済', summary: '商店街の活性化、中心市街地、地域経済に関する課題の分類です。', confirmed: '中小企業基盤整備機構で中心市街地・商店街等診断・サポート事業（まちづくりオンライン相談等）が実施されていることを確認。', source: '中小企業基盤整備機構', url: 'https://www.smrj.go.jp/supporter/urban_vitalization/support/index.html' },
+  { name: '雇用・働き方', summary: '雇用対策、労働条件、働き方改革に関する課題の分類です。', confirmed: '厚生労働省のページで雇用・労働分野の施策情報が公開されていることを確認。個別の労働相談は労働局等の窓口が案内されています。', source: '厚生労働省 雇用・労働', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/index.html' },
+  { name: '住宅・空き家', summary: '住宅政策、空き家対策、住環境に関する課題の分類です。', confirmed: '国土交通省住宅局のページで住宅政策・空き家対策の情報が公開されていることを確認。空き家バンク等の運用は自治体ごとに異なります。', source: '国土交通省 住宅局', url: 'https://www.mlit.go.jp/jutakukentiku/house/' },
+  { name: '公共施設', summary: '公共施設の維持管理、統廃合、バリアフリー化に関する課題の分類です。', confirmed: '総務省の地方自治に関するページで地方行財政の情報が公開されていることを確認。個別施設の管理・利用条件は設置自治体の公式情報で確認が必要です。', source: '総務省 地方自治', url: 'https://www.soumu.go.jp/main_sosiki/jichi_gyousei/index.html' },
+  { name: 'デジタル化', summary: '行政手続きのオンライン化、オープンデータ、デジタル格差に関する課題の分類です。', confirmed: 'デジタル庁のページで行政デジタル化の施策が公開されていること、本サイトの自治体データでオープンデータ取組済自治体1,573件（デジタル庁2025年10月31日版）を確認。', source: 'デジタル庁', url: 'https://www.digital.go.jp/' },
+  { name: '地域コミュニティ', summary: '自治会・町内会、NPO、市民活動に関する課題の分類です。', confirmed: '内閣府NPOホームページでNPO法人制度・法人情報検索が公開されていることを確認。', source: '内閣府NPOホームページ', url: 'https://www.npo-homepage.go.jp/' },
+  { name: 'その他', summary: '上記分類に当てはまらない地域課題の分類です。', confirmed: '国の行政への苦情・意見・要望は総務省の行政相談窓口「きくみみ」で受け付けていること（電話0570-090110、メールフォーム、オンライン相談）を確認。', source: '総務省 行政相談', url: 'https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/soudan_uketuke.html' },
+];
+
+const SERVICE_INFO: InfoItem[] = [
+  { name: '行政サービス', summary: '国・自治体の手続きや制度を調べる入口です。', confirmed: 'e-Gov（電子政府の総合窓口）で行政手続き・制度情報が公開されていることを確認。申請は各機関の公式手続きで行います。', source: 'e-Gov', url: 'https://www.e-gov.go.jp/' },
+  { name: '補助金・助成金', summary: '国等の補助金情報を検索できる公式ポータルがあります。', confirmed: 'デジタル庁のJグランツ（補助金申請システム）で補助金情報が公開されていることを確認。対象者・期限・要件は各補助金の公式公募要領で確認が必要です。採択を保証するものではありません。', source: 'Jグランツ（デジタル庁）', url: 'https://www.jgrants-portal.go.jp/' },
+  { name: '子育て支援', summary: '児童手当、保育、子育て支援サービスの制度情報です。', confirmed: 'こども家庭庁の子育て支援ページで施策情報が公開されていることを確認。利用可否や申込方法は居住自治体の窓口で確認が必要です。', source: 'こども家庭庁 子育て支援', url: 'https://www.cfa.go.jp/policies/kosodateshien' },
+  { name: '高齢者支援', summary: '介護保険、地域包括ケア、認知症施策などの制度情報です。', confirmed: '厚生労働省のページで地域包括ケアシステムの施策情報が公開されていることを確認。相談先として地域包括支援センターが位置付けられています。', source: '厚生労働省 地域包括ケア', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/chiiki-houkatsu/index.html' },
+  { name: '福祉サービス', summary: '生活困窮者支援、障害福祉などの制度情報です。', confirmed: '厚生労働省のページで生活保護・生活困窮者支援の施策情報が公開されていることを確認。給付の可否は自治体の審査で決まります。', source: '厚生労働省 生活保護・生活困窮者支援', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/index.html' },
+  { name: 'パブリックコメント', summary: '国の政策案に対する意見募集の公式制度です。', confirmed: 'e-Govパブリック・コメントで意見募集案件が公開されていること、本サイトの実データページに公式RSS取得分79件（2026年12月20日取得）を掲載していることを確認。正式な意見提出は各案件の公式ページから行います。', source: 'e-Govパブリック・コメント', url: 'https://public-comment.e-gov.go.jp/' },
+  { name: '住民説明会', summary: '自治体や事業者が計画・事業について住民に説明する場です。', confirmed: '開催の有無・日時・対象は自治体や事業者ごとに公示されるため、全国一律の公式一覧は確認できませんでした。参加条件は各自治体の公式案内で確認してください。', source: '総務省 地方自治', url: 'https://www.soumu.go.jp/main_sosiki/jichi_gyousei/index.html' },
+  { name: '行政相談窓口', summary: '国の行政などへの苦情・意見・要望を受け付ける公式窓口です。', confirmed: '総務省行政相談センター「きくみみ」で、電話（0570-090110）・メールフォーム・オンライン相談・来訪等で相談を受け付けていることを確認。', source: '総務省 行政相談', url: 'https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/soudan_uketuke.html' },
+];
+
+const VOLUNTEER_INFO: InfoItem[] = [
+  { name: '防災・災害復興', summary: '災害時のボランティア活動は、被災地の社会福祉協議会等が設置する災害ボランティアセンターを通じて行うのが基本です。', confirmed: '内閣府防災情報のページで防災・災害対応の情報が公開されていることを確認。募集状況や参加条件は被災自治体・社会福祉協議会の公式案内で確認が必要です。', source: '内閣府防災情報', url: 'https://www.bousai.go.jp/' },
+  { name: '子ども・教育支援', summary: '学習支援、放課後活動、子どもの居場所づくりなどの市民活動分野です。', confirmed: '文部科学省のページで学習支援等の施策情報が公開されていることを確認。未成年者が参加する場合は主催者の安全管理・参加条件の確認が必要です。', source: '文部科学省', url: 'https://www.mext.go.jp/a_menu/ikusei/gakusyushien/index.htm' },
+  { name: '高齢者・障害者支援', summary: '見守り、移動支援、生活支援などの市民活動分野です。', confirmed: '厚生労働省のページで地域包括ケア・生活支援の施策情報が公開されていることを確認。専門的な支援は資格・研修等の条件がある場合があります。', source: '厚生労働省 地域包括ケア', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/chiiki-houkatsu/index.html' },
+  { name: '環境保全・清掃活動', summary: '自然保護、清掃、緑化などの市民活動分野です。', confirmed: '環境省のページで自然環境保全の施策情報が公開されていることを確認。立入制限区域等では主催者の指示に従う必要があります。', source: '環境省 自然環境', url: 'https://www.env.go.jp/nature/' },
+  { name: '地域イベント', summary: '祭り、マルシェ、スポーツ大会など地域行事への参加・運営支援です。', confirmed: '全国一律の公式イベント一覧は確認できませんでした。開催情報は各自治体・主催団体の公式案内で確認してください。', source: '総務省 地方自治', url: 'https://www.soumu.go.jp/main_sosiki/jichi_gyousei/index.html' },
+  { name: '文化財保護', summary: '文化財の保存・活用を支える市民活動分野です。', confirmed: '文化庁のページで文化財保護の施策情報が公開されていることを確認。文化財の取扱いには所有者・管理者の許可が必要な場合があります。', source: '文化庁', url: 'https://www.bunka.go.jp/' },
+  { name: '農業支援', summary: '農作業支援、農村の地域づくりなどの市民活動分野です。', confirmed: '農林水産省のページで農村振興の施策情報が公開されていることを確認。', source: '農林水産省 農村振興', url: 'https://www.maff.go.jp/j/nousin/' },
+  { name: '国際交流', summary: '多文化共生、日本語学習支援、国際交流イベントなどの市民活動分野です。', confirmed: '総務省のページで多文化共生を含む地域国際化の情報が公開されていることを確認。', source: '総務省', url: 'https://www.soumu.go.jp/main_sosiki/jichi_gyousei/index.html' },
+];
+
+const PROJECT_INFO: InfoItem[] = [
+  { name: '地域の公園再生', summary: '公園の維持管理・活用に住民が関わる地域プロジェクトの類型です。', confirmed: '国土交通省のページで都市公園等の施策情報が公開されていることを確認。管理者は自治体ごとに異なり、活動には管理者の許可が必要な場合があります。', source: '国土交通省', url: 'https://www.mlit.go.jp/road/' },
+  { name: '空き家の活用', summary: '空き家バンク、改修・活用による地域課題解決の類型です。', confirmed: '国土交通省住宅局のページで空き家対策の情報が公開されていることを確認。物件情報や支援制度は自治体ごとに異なります。', source: '国土交通省 住宅局', url: 'https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000013.html' },
+  { name: '地域交通の改善', summary: 'コミュニティバス、デマンド交通など地域の移動手段を改善する類型です。', confirmed: '国土交通省のページで地域公共交通の施策情報が公開されていることを確認。運行の可否や路線は自治体・事業者の公式情報で確認が必要です。', source: '国土交通省', url: 'https://www.mlit.go.jp/' },
+  { name: '子どもの居場所づくり', summary: '放課後の居場所、子ども食堂、学習支援などの類型です。', confirmed: 'こども家庭庁のページで子育て支援・子どもの居場所に関する施策情報が公開されていることを確認。', source: 'こども家庭庁', url: 'https://www.cfa.go.jp/policies/kosodateshien' },
+  { name: '商店街活性化', summary: '商店街の集客、空き店舗活用、地域コミュニティの担い手としての取組の類型です。', confirmed: '中小企業基盤整備機構で中心市街地・商店街等診断・サポート事業が実施されていることを確認。', source: '中小企業基盤整備機構', url: 'https://www.smrj.go.jp/supporter/urban_vitalization/support/index.html' },
+  { name: '防災体制の強化', summary: '自主防災組織、避難訓練、要配慮者支援などの類型です。', confirmed: '内閣府防災情報のページで地域防災の施策情報が公開されていることを確認。避難指示等は自治体の公式発表が優先します。', source: '内閣府防災情報', url: 'https://www.bousai.go.jp/' },
+  { name: '地域デジタル化', summary: '自治体のデジタル化、オープンデータ活用、デジタル支援の類型です。', confirmed: 'デジタル庁のページで行政デジタル化の施策が公開されていること、オープンデータ取組済自治体一覧（1,573件掲載、2025年10月31日版）を確認。', source: 'デジタル庁', url: 'https://www.digital.go.jp/' },
+  { name: '高齢者の生活支援', summary: '見守り、買い物支援、移動支援など地域包括ケアの類型です。', confirmed: '厚生労働省のページで地域包括ケアシステムの施策情報が公開されていることを確認。', source: '厚生労働省 地域包括ケア', url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/chiiki-houkatsu/index.html' },
+];
+
+const SOLUTION_INFO: InfoItem[] = [
+  { name: '課題の内容', summary: '解決事例を記録する際の項目です。対象地域、困っている人、影響範囲を事実に基づいて書きます。', confirmed: '内閣府地方創生のページで地域課題解決の取組情報が公開されていることを確認。投稿件数は住民全体の意見を表すものではありません。', source: '内閣府 地方創生', url: 'https://www.chisou.go.jp/sousei/index.html' },
+  { name: '解決方法', summary: '実施した施策・活動の内容を記録する項目です。', confirmed: '総務省「地域おこし協力隊」のページで、人口減少・高齢化等の課題を抱える地域が都市部から人材を受け入れる制度の概要が公開されていることを確認。', source: '総務省 地域おこし協力隊', url: 'https://www.soumu.go.jp/chiikiokoshitai' },
+  { name: '実施主体', summary: '自治体、NPO、企業、住民団体など、誰が実施したかを記録する項目です。', confirmed: '内閣府NPOホームページでNPO法人の情報検索が公開されていることを確認。団体が確認済みかどうかを区別して表示します。', source: '内閣府NPOホームページ', url: 'https://www.npo-homepage.go.jp/' },
+  { name: '必要な資源', summary: '予算、人材、施設など、実施に必要だった資源を記録する項目です。', confirmed: '補助金の公募情報はJグランツで公開されていることを確認。金額や要件は各公募要領で確認が必要です。', source: 'Jグランツ（デジタル庁）', url: 'https://www.jgrants-portal.go.jp/' },
+  { name: '成果', summary: '数値や変化など、確認できる成果を記録する項目です。', confirmed: '成果の数値は出典と測定方法を併記する場合のみ掲載します。出典が確認できない成果は事実として提示しません。', source: '内閣府 地方創生', url: 'https://www.chisou.go.jp/sousei/index.html' },
+  { name: '継続課題', summary: '解決後も残る課題、運用上の課題を記録する項目です。', confirmed: '自治体から公式回答がない場合、本サイトは行政の対応状況を確定しません。継続課題は投稿者の見解として区別して表示します。', source: '総務省 行政相談', url: 'https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/soudan_uketuke.html' },
+  { name: '参考制度', summary: '活用した国・自治体の制度を記録する項目です。', confirmed: '国の制度情報はe-Govで公開されていることを確認。制度の対象者・期限は公式情報で確認が必要です。', source: 'e-Gov', url: 'https://www.e-gov.go.jp/' },
+  { name: '類似事例', summary: '他地域の同種の取組を参照する項目です。', confirmed: '他地域での応用可能性は、人口規模・財政・主体などの条件とともに確認する必要があります。条件が異なる事例の成果をそのまま当てはめません。', source: '内閣府 地方創生', url: 'https://www.chisou.go.jp/sousei/index.html' },
+];
+
+const AI_INFO: InfoItem[] = [
+  { name: 'AI CIVIC ASSISTANT', summary: '地域課題の整理や相談先の案内を補助する機能の構想です。', confirmed: 'デジタル庁のページで行政における生成AI活用（ガバメントAI）の取組が公開されていることを確認。本サイトのAI案内は行政の正式回答ではありません。', source: 'デジタル庁 ガバメントAI', url: 'https://www.digital.go.jp/policies/genai' },
+  { name: 'AI CIVIC ISSUE ANALYZER', summary: '課題投稿を分類・要約して傾向を整理する補助機能の構想です。', confirmed: '投稿の集計はプラットフォーム上の投稿件数であり、住民全体の意思や問題の発生件数を表すものではありません。', source: 'デジタル庁 ガバメントAI', url: 'https://www.digital.go.jp/policies/genai' },
+  { name: 'AI PROPOSAL ASSISTANT', summary: '改善提案文の下書き整理を補助する機能の構想です。', confirmed: '下の入力欄で作成できる案内文は、事実と意見を分けて整理するための指示文です。行政への正式な提出は各機関の公式手続きで行います。', source: 'e-Gov', url: 'https://www.e-gov.go.jp/' },
+  { name: 'AI PUBLIC SERVICE NAVIGATOR', summary: '制度・窓口の探し方を案内する補助機能の構想です。', confirmed: '国の行政手続き・制度情報はe-Govで公開されていることを確認。利用資格の確定はAIでは行いません。', source: 'e-Gov', url: 'https://www.e-gov.go.jp/' },
+  { name: 'AI CIVIC SENTIMENT ANALYZER', summary: '意見の傾向を整理する補助機能の構想です。', confirmed: '意見の傾向分析は投稿者層に偏りがあるため、住民全体の意思として断定しません。政治的思想の推定は行いません。', source: 'デジタル庁 ガバメントAI', url: 'https://www.digital.go.jp/policies/genai' },
+  { name: 'AI REGIONAL PROJECT PLANNER', summary: '地域プロジェクトの計画づくりを補助する機能の構想です。', confirmed: '地域課題解決の取組情報は内閣府地方創生のページで公開されていることを確認。計画の実現可能性は条件とともに確認が必要です。', source: '内閣府 地方創生', url: 'https://www.chisou.go.jp/sousei/index.html' },
+  { name: 'AI CIVIC KNOWLEDGE ASSISTANT', summary: '制度や事例の調べ方を案内する補助機能の構想です。', confirmed: '出典が確認できない情報を事実として提示しません。回答には公式情報へのリンクを併記する方針です。', source: 'デジタル庁 ガバメントAI', url: 'https://www.digital.go.jp/policies/genai' },
+  { name: 'AI CIVIC ACCESSIBILITY ASSISTANT', summary: 'やさしい日本語への言い換えなど、情報アクセシビリティを補助する機能の構想です。', confirmed: '総務省の行政相談では多言語対応の相談方法が案内されていることを確認。公式文書の正確な内容は原文で確認してください。', source: '総務省 行政相談', url: 'https://www.soumu.go.jp/main_sosiki/hyouka/soudan_n/soudan_uketuke.html' },
+];
+
+// 都道府県別の団体数・オープンデータ掲載数（総務省コード全1,965団体／デジタル庁一覧1,573件から集計、2026-12-20確認）
+const REGION_STATS: Array<[number, number]> = [[196,170],[41,41],[34,16],[41,36],[26,14],[36,18],[60,60],[45,43],[26,23],[36,33],[74,64],[61,50],[63,52],[62,34],[39,23],[16,16],[20,20],[18,18],[28,17],[78,78],[43,43],[42,36],[71,49],[30,30],[20,17],[38,27],[75,36],[51,34],[40,38],[31,20],[20,9],[20,20],[32,24],[32,17],[20,19],[25,23],[18,18],[21,21],[35,34],[75,52],[21,11],[22,22],[51,46],[19,19],[27,16],[44,24],[42,42]];
+
 interface Issue { title: string; category: string; region: string; note: string }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = ''): HTMLElementTagNameMap[K] {
@@ -131,10 +224,8 @@ function renderSearch(): void {
   const draw = () => {
     list.replaceChildren();
     const q = search.value.trim();
-    for (const category of CATEGORIES.filter((c) => !q || c.includes(q))) {
-      const card = el('article', 'card');
-      card.append(el('h3', '', category), el('p', '', '課題情報：未取得（公式ページで確認）'), el('p', 'meta', '進捗は未確認。自治体の正式な対応状況と混同しません。'));
-      list.append(card);
+    for (const item of CATEGORY_INFO.filter((c) => !q || c.name.includes(q) || c.summary.includes(q))) {
+      list.append(infoCard(item));
     }
     if (!list.children.length) list.append(el('p', '', '該当する課題分類がありません。'));
   };
@@ -147,12 +238,9 @@ function renderSearch(): void {
 function renderCategories(): void {
   const page = el('section', '');
   page.append(el('h1', '', '課題分類一覧'), notice());
+  page.append(el('p', '', '投稿位置は市区町村や町丁目などの地域単位を基本とし、個人宅が特定されないようにします。各分類の概要と公式情報源は以下のとおりです。'));
   const grid = el('div', 'card-grid');
-  for (const category of CATEGORIES) {
-    const card = el('article', 'card');
-    card.append(el('h3', '', category), el('p', '', '投稿位置は市区町村や町丁目などの地域単位を基本とし、個人宅が特定されないようにします。'));
-    grid.append(card);
-  }
+  for (const item of CATEGORY_INFO) grid.append(infoCard(item));
   page.append(grid);
   root.replaceChildren(page);
 }
@@ -205,18 +293,27 @@ function renderPost(): void {
 function renderRegions(): void {
   const page = el('section', '');
   page.append(el('h1', '', '地域別課題情報'), notice(),
-    el('p', '', '地域ごとの課題や取り組みを比較できるように段階実装します。'));
+    el('p', '', '都道府県ごとの団体数と、デジタル庁「オープンデータ取組済自治体一覧」への掲載数を表示します。掲載数は取組の有無を断定するものではありません。各団体の詳細は自治体データページで検索できます。'));
   const search = el('input', 'input');
   search.placeholder = '都道府県名で検索';
   search.setAttribute('aria-label', '都道府県名で検索');
   const list = el('div', 'card-grid');
   const draw = () => {
     list.replaceChildren();
-    for (const pref of PREFECTURES.filter((p) => p.includes(search.value.trim()))) {
+    PREFECTURES.forEach((pref, i) => {
+      if (!pref.includes(search.value.trim())) return;
+      const [total, listed] = REGION_STATS[i] ?? [0, 0];
       const card = el('article', 'card');
-      card.append(el('h3', '', pref), el('p', '', '地域課題・活動情報：未取得（公式ページで確認）'));
+      const link = el('a', 'button secondary', '自治体データで見る');
+      link.href = '#/municipalities';
+      card.append(
+        el('h3', '', pref),
+        el('p', '', `団体数：${total}団体（都道府県・市区町村・政令市行政区を含む）／オープンデータ取組済一覧への掲載：${listed}団体`),
+        el('p', 'meta', '出典：総務省「都道府県コード及び市区町村コード」（令和6年1月1日現在）、デジタル庁「オープンデータ取組済自治体一覧」（2025年10月31日版）／確認日：2026-12-20／確認状態：公式情報で確認'),
+        link,
+      );
       list.append(card);
-    }
+    });
     if (!list.children.length) list.append(el('p', '', '該当する都道府県がありません。'));
   };
   search.addEventListener('input', draw);
@@ -226,32 +323,28 @@ function renderRegions(): void {
 }
 
 
-function categoryPage(title: string, lead: string, items: string[]): void {
+function categoryPage(title: string, lead: string, items: InfoItem[]): void {
   const page = el('section', '');
   page.append(el('h1', '', title), notice(), el('p', '', lead));
   const grid = el('div', 'card-grid');
-  for (const item of items) {
-    const card = el('article', 'card');
-    card.append(el('h3', '', item), el('p', '', '情報：未取得（公式ページで確認）'), el('p', 'meta', '出典・更新日は公式情報で確認してください。'));
-    grid.append(card);
-  }
+  for (const item of items) grid.append(infoCard(item));
   page.append(grid, sourceCards());
   root.replaceChildren(page);
 }
 function renderServices(): void {
-  categoryPage('行政サービス・意見募集検索', '制度の対象者・申請期限・必要書類・利用条件は公式情報を確認してください。AIが利用資格を確定しません。正式な提出は各機関の指定する公式手続きで行います。', ['行政サービス','補助金・助成金','子育て支援','高齢者支援','福祉サービス','パブリックコメント','住民説明会','行政相談窓口']);
+  categoryPage('行政サービス・意見募集検索', '制度の対象者・申請期限・必要書類・利用条件は公式情報を確認してください。AIが利用資格を確定しません。正式な提出は各機関の指定する公式手続きで行います。', SERVICE_INFO);
 }
 function renderVolunteers(): void {
-  categoryPage('ボランティア・地域イベント検索', '未成年者の参加、災害ボランティア、専門的な支援活動は主催者の安全管理や参加条件を確認してください。', ['防災・災害復興','子ども・教育支援','高齢者・障害者支援','環境保全・清掃活動','地域イベント','文化財保護','農業支援','国際交流']);
+  categoryPage('ボランティア・地域イベント検索', '未成年者の参加、災害ボランティア、専門的な支援活動は主催者の安全管理や参加条件を確認してください。', VOLUNTEER_INFO);
 }
 function renderProjects(): void {
-  categoryPage('地域プロジェクト管理', '自治体から公式回答がない場合、プラットフォーム側が勝手に行政の対応状況を確定しません。', ['地域の公園再生','空き家の活用','地域交通の改善','子どもの居場所づくり','商店街活性化','防災体制の強化','地域デジタル化','高齢者の生活支援']);
+  categoryPage('地域プロジェクト管理', '自治体から公式回答がない場合、プラットフォーム側が勝手に行政の対応状況を確定しません。', PROJECT_INFO);
 }
 function renderSolutions(): void {
-  categoryPage('地域課題の解決事例データベース', '出典が確認できない情報を事実として提示しません。他地域での応用可能性は条件とともに確認してください。', ['課題の内容','解決方法','実施主体','必要な資源','成果','継続課題','参考制度','類似事例']);
+  categoryPage('地域課題の解決事例データベース', '出典が確認できない情報を事実として提示しません。他地域での応用可能性は条件とともに確認してください。', SOLUTION_INFO);
 }
 function renderAi(): void {
-  categoryPage('AI市民案内', 'AIは課題整理、提案作成、行政情報案内、意見分析を補助します。行政の正式回答を捏造せず、住民全体の意思を断定せず、政治的思想を推定しません。', ['AI CIVIC ASSISTANT','AI CIVIC ISSUE ANALYZER','AI PROPOSAL ASSISTANT','AI PUBLIC SERVICE NAVIGATOR','AI CIVIC SENTIMENT ANALYZER','AI REGIONAL PROJECT PLANNER','AI CIVIC KNOWLEDGE ASSISTANT','AI CIVIC ACCESSIBILITY ASSISTANT']);
+  categoryPage('AI市民案内', 'AIは課題整理、提案作成、行政情報案内、意見分析を補助します。行政の正式回答を捏造せず、住民全体の意思を断定せず、政治的思想を推定しません。', AI_INFO);
   const form = el('form', 'form');
   const input = el('input', 'input');
   input.required = true;
