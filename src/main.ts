@@ -234,6 +234,27 @@ function renderSolutions(): void {
 }
 function renderAi(): void {
   categoryPage('AI市民案内', 'AIは課題整理、提案作成、行政情報案内、意見分析を補助します。行政の正式回答を捏造せず、住民全体の意思を断定せず、政治的思想を推定しません。', ['AI CIVIC ASSISTANT','AI CIVIC ISSUE ANALYZER','AI PROPOSAL ASSISTANT','AI PUBLIC SERVICE NAVIGATOR','AI CIVIC SENTIMENT ANALYZER','AI REGIONAL PROJECT PLANNER','AI CIVIC KNOWLEDGE ASSISTANT','AI CIVIC ACCESSIBILITY ASSISTANT']);
+  const form = el('form', 'form');
+  const input = el('input', 'input');
+  input.required = true;
+  input.placeholder = '地域の課題や相談を入力（例：通学路の歩道が狭い）';
+  input.setAttribute('aria-label', '地域の課題や相談');
+  const button = el('button', 'button', '案内文を作成'); button.type = 'submit';
+  const result = el('div', 'card');
+  result.append(el('p', '', '課題を入力すると、整理の観点と、ブラウザ版AIへ貼り付けるための指示文を作成します。行政の正式回答ではありません。'));
+  form.append(input, button);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const q = input.value.trim();
+    result.replaceChildren(
+      el('h3', '', '課題整理の観点（AI参考・未確認）'),
+      el('p', '', `入力内容：${q}`),
+      el('p', '', '整理すること：場所（地域単位）、困っている人、影響、改善してほしい内容、公式窓口の確認、参考資料。個人が特定される情報は含めないでください。'),
+      el('p', 'meta', '以下の指示文をブラウザ版AIに貼り付けると、提案文の整理補助に使えます。行政の正式回答や住民全体の意思として扱わないでください。'),
+      el('p', '', `次の地域課題について、事実と意見を分け、改善提案の整理だけを行ってください。行政の正式回答を捏造しないでください。課題：${q}`),
+    );
+  });
+  root.append(form, result);
 }
 
 function renderSources(): void {
