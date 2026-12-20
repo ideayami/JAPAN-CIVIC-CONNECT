@@ -13,3 +13,9 @@ test('公的情報源リンクがある', () => {
 test('公開サイトにGit情報がない', () => {
   assert.doesNotMatch(main, /github/i);
 });
+test('実データUIと出典表示がある', () => {
+  assert.match(main, /municipalities-1\.json/);
+  assert.match(main, /public-comments\.json/);
+  assert.match(main, /PDL1\.0/);
+  assert.match(main, /1,965/);
+});

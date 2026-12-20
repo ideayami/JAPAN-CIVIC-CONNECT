@@ -11,6 +11,8 @@ const SOURCES = [
   { name: '総務省', url: 'https://www.soumu.go.jp/', note: '地方自治・地域統計' },
   { name: '内閣府', url: 'https://www.cao.go.jp/', note: '市民参加・地域政策' },
   { name: 'e-Stat', url: 'https://www.e-stat.go.jp/', note: '全国地域統計' },
+  { name: 'e-Govデータポータル', url: 'https://data.e-gov.go.jp/', note: 'オープンデータ取組済自治体一覧（PDL1.0）' },
+  { name: 'e-Govパブリック・コメント', url: 'https://public-comment.e-gov.go.jp/', note: '意見募集案件RSS（PDL1.0）' },
 ];
 
 interface Issue { title: string; category: string; region: string; note: string }
@@ -32,6 +34,8 @@ app.innerHTML = `
         <a href="#/categories">課題分類</a>
         <a href="#/post">課題メモ</a>
         <a href="#/regions">地域別</a>
+        <a href="#/municipalities">自治体データ</a>
+        <a href="#/public-comments">意見募集（実データ）</a>
         <a href="#/services">行政サービス</a>
         <a href="#/volunteers">ボランティア・イベント</a>
         <a href="#/projects">地域プロジェクト</a>
@@ -77,12 +81,26 @@ function sourceCards(): HTMLElement {
 function renderHome(): void {
   const page = el('section', '');
   page.append(el('h1', '', '市民の声を、地域の未来へ'), notice());
+  const stats = el('div', 'card-grid');
+  const statData: Array<[string, string]> = [
+    ['1,965件', '全国の都道府県・市区町村・政令市行政区（総務省コード、令和6年1月1日現在）'],
+    ['1,573件', 'オープンデータ取組済一覧に掲載された自治体（デジタル庁、2025年10月31日版）'],
+    ['79件', 'e-Govパブリック・コメント意見募集案件（2026年12月20日取得、RSS掲載分）'],
+  ];
+  for (const [value, label] of statData) {
+    const card = el('article', 'card stat-card');
+    card.append(el('p', 'stat-value', value), el('p', 'stat-label', label));
+    stats.append(card);
+  }
+  page.append(stats);
   const grid = el('div', 'card-grid');
   const cards: Array<[string, string, string]> = [
     ['地域課題検索', '課題分類・キーワードで検索', '#/search'],
     ['課題分類一覧', '防災・交通・福祉・環境など', '#/categories'],
     ['課題メモ', '地域課題を記録（このブラウザ内）', '#/post'],
     ['地域別課題情報', '47都道府県の地域課題', '#/regions'],
+    ['自治体データ（実データ）', '全国1,965団体のコード・オープンデータ窓口を検索', '#/municipalities'],
+    ['意見募集（実データ）', 'e-Govパブリック・コメント79件を締切順に検索', '#/public-comments'],
     ['行政サービス・意見募集', '制度・パブリックコメント検索', '#/services'],
     ['ボランティア・地域イベント', '市民活動への参加', '#/volunteers'],
     ['地域プロジェクト', '課題解決活動の管理', '#/projects'],
@@ -257,10 +275,217 @@ function renderAi(): void {
   root.append(form, result);
 }
 
+// ===== 実データ（公式・公開データ、PDL1.0） =====
+type MuniRow = [string, string, string, string?, string?];
+interface DataSourceInfo { name: string; url: string; license: string }
+interface DataMeta { title: string; fetched: string; sources: DataSourceInfo[]; note: string; count: number; opendataCount?: number }
+interface MuniFile { meta: DataMeta; items: MuniRow[] }
+interface PublicComment { id: string; title: string; category: string; ministry: string; published: string; deadline: string; url: string }
+interface PublicCommentFile { meta: DataMeta; items: PublicComment[] }
+
+async function fetchJson<T>(path: string): Promise<T> {
+  const res = await fetch(`./${path}`);
+  if (!res.ok) throw new Error(`取得失敗: ${res.status}`);
+  return (await res.json()) as T;
+}
+
+function sourceBox(meta: DataMeta): HTMLElement {
+  const box = el('div', 'card notice');
+  box.append(el('h3', '', '出典・利用条件'));
+  for (const src of meta.sources) {
+    const line = el('p', 'meta');
+    const link = el('a', '', src.name);
+    link.href = src.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    line.append(document.createTextNode('出典：'), link, document.createTextNode(`／利用条件：${src.license}`));
+    box.append(line);
+  }
+  box.append(el('p', 'meta', `取得日：${meta.fetched}／掲載件数：${meta.count.toLocaleString()}件`));
+  box.append(el('p', 'meta', meta.note));
+  return box;
+}
+
+function muniType(code: string, name: string): string {
+  const pref = PREFECTURES[Number(code.slice(0, 2)) - 1] ?? '';
+  if (name === pref) return '都道府県';
+  const last = name.slice(-1);
+  return ['市', '区', '町', '村'].includes(last) ? last : 'その他';
+}
+
+function renderMunicipalities(): void {
+  const page = el('section', '');
+  page.append(el('h1', '', '全国自治体データ（実データ）'), notice(),
+    el('p', '', '総務省「都道府県コード及び市区町村コード」（令和6年1月1日現在）の全1,965団体（都道府県47・市区町村・東京23区・政令指定都市の行政区を含む）に、デジタル庁「オープンデータ取組済自治体一覧」（2025年10月31日版）の掲載自治体1,573件のオープンデータ関連サイトを団体コードで統合して表示します。未掲載の自治体は「未掲載」と表示し、オープンデータ取組の有無を断定しません。'));
+  const status = el('p', 'meta', '実データを読み込み中です…');
+  const controls = el('div', 'row');
+  const search = el('input', 'input inline-input');
+  search.placeholder = '市区町村名・カナ・団体コードで検索';
+  search.setAttribute('aria-label', '市区町村名・カナ・団体コードで検索');
+  const prefSel = el('select', 'input inline-input');
+  prefSel.setAttribute('aria-label', '都道府県で絞り込み');
+  const allPref = el('option', '', 'すべての都道府県'); allPref.value = ''; prefSel.append(allPref);
+  for (const pref of PREFECTURES) { const opt = el('option', '', pref); opt.value = pref; prefSel.append(opt); }
+  const typeSel = el('select', 'input inline-input');
+  typeSel.setAttribute('aria-label', '区分で絞り込み');
+  for (const t of ['', '都道府県', '市', '区', '町', '村']) {
+    const opt = el('option', '', t === '' ? 'すべての区分' : t); opt.value = t; typeSel.append(opt);
+  }
+  const odLabel = el('label', 'meta');
+  const odOnly = el('input', '');
+  odOnly.type = 'checkbox';
+  odLabel.append(odOnly, document.createTextNode(' オープンデータ掲載のみ'));
+  controls.append(search, prefSel, typeSel, odLabel);
+  const count = el('p', 'meta', '');
+  const tableWrap = el('div', 'table-wrap');
+  const moreBtn = el('button', 'button secondary', 'さらに表示');
+  moreBtn.type = 'button';
+  const metaSlot = el('div', '');
+  page.append(status, controls, count, tableWrap, moreBtn, metaSlot);
+  root.replaceChildren(page);
+
+  let rows: MuniRow[] = [];
+  let shown = 200;
+  const draw = () => {
+    const q = search.value.trim();
+    const filtered = rows.filter(([code, name, kana, url]) => {
+      const pref = PREFECTURES[Number(code.slice(0, 2)) - 1] ?? '';
+      if (prefSel.value && pref !== prefSel.value) return false;
+      if (typeSel.value && muniType(code, name) !== typeSel.value) return false;
+      if (odOnly.checked && !url) return false;
+      if (q && !name.includes(q) && !kana.includes(q) && !code.includes(q) && !pref.includes(q)) return false;
+      return true;
+    });
+    count.textContent = `該当 ${filtered.length.toLocaleString()} 件（全 ${rows.length.toLocaleString()} 件中）／${Math.min(shown, filtered.length).toLocaleString()} 件を表示`;
+    const table = el('table', 'data-table');
+    const thead = el('thead', '');
+    const hrow = el('tr', '');
+    for (const h of ['団体コード', '都道府県', '市区町村名', 'カナ', '区分', 'オープンデータ関連サイト']) hrow.append(el('th', '', h));
+    thead.append(hrow);
+    const tbody = el('tbody', '');
+    for (const [code, name, kana, url, url2] of filtered.slice(0, shown)) {
+      const tr = el('tr', '');
+      tr.append(el('td', '', code), el('td', '', PREFECTURES[Number(code.slice(0, 2)) - 1] ?? '未確認'),
+        el('td', '', name), el('td', '', kana), el('td', '', muniType(code, name)));
+      const td = el('td', '');
+      if (url) {
+        const link = el('a', '', '公式関連サイト');
+        link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        td.append(link);
+        if (url2) {
+          const link2 = el('a', '', '／サイト2');
+          link2.href = url2; link2.target = '_blank'; link2.rel = 'noopener noreferrer';
+          td.append(link2);
+        }
+      } else {
+        td.textContent = '未掲載（未確認）';
+      }
+      tr.append(td);
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    tableWrap.replaceChildren(table);
+    moreBtn.style.display = filtered.length > shown ? '' : 'none';
+  };
+  for (const input of [search, prefSel, typeSel, odOnly]) {
+    input.addEventListener('input', () => { shown = 200; draw(); });
+    input.addEventListener('change', () => { shown = 200; draw(); });
+  }
+  moreBtn.addEventListener('click', () => { shown += 400; draw(); });
+
+  Promise.all([fetchJson<MuniFile>('data/municipalities-1.json'), fetchJson<MuniFile>('data/municipalities-2.json')])
+    .then(([a, b]) => {
+      rows = [...a.items, ...b.items];
+      status.textContent = `実データ ${rows.length.toLocaleString()} 件を読み込みました（取得日：${a.meta.fetched}）。`;
+      metaSlot.replaceChildren(sourceBox(a.meta));
+      draw();
+    })
+    .catch(() => {
+      status.textContent = '実データの読み込みに失敗しました（未取得）。公式ページで確認してください。';
+      metaSlot.replaceChildren(sourceCards());
+    });
+}
+
+function renderPublicComments(): void {
+  const page = el('section', '');
+  page.append(el('h1', '', '意見募集・パブリックコメント（実データ）'), notice(),
+    el('p', '', 'デジタル庁 e-Govパブリック・コメントの意見募集案件を、公式RSS（カテゴリー別53フィード、2026年12月20日取得）から重複を除いて79件掲載しています。RSSは直近公示分を中心に配信されるため募集中案件の全件ではありません。意見の提出は各案件の公式ページから行ってください。本サイトへの投稿は正式な意見提出にはなりません。'));
+  const status = el('p', 'meta', '実データを読み込み中です…');
+  const controls = el('div', 'row');
+  const search = el('input', 'input inline-input');
+  search.placeholder = '案件名・所管省庁・案件番号で検索';
+  search.setAttribute('aria-label', '案件名・所管省庁・案件番号で検索');
+  const catSel = el('select', 'input inline-input');
+  catSel.setAttribute('aria-label', 'カテゴリーで絞り込み');
+  const statusSel = el('select', 'input inline-input');
+  statusSel.setAttribute('aria-label', '募集状況で絞り込み');
+  for (const [value, label] of [['', 'すべての状況'], ['open', '募集中のみ'], ['closed', '締切済のみ']] as Array<[string, string]>) {
+    const opt = el('option', '', label); opt.value = value; statusSel.append(opt);
+  }
+  controls.append(search, catSel, statusSel);
+  const count = el('p', 'meta', '');
+  const list = el('div', 'card-grid');
+  const metaSlot = el('div', '');
+  page.append(status, controls, count, list, metaSlot);
+  root.replaceChildren(page);
+
+  let items: PublicComment[] = [];
+  const isOpen = (deadline: string): boolean => {
+    const t = Date.parse(deadline.replace(/\//g, '-').replace(' ', 'T') + ':00+09:00');
+    return Number.isNaN(t) ? false : t >= Date.now();
+  };
+  const draw = () => {
+    const q = search.value.trim();
+    const filtered = items.filter((item) => {
+      if (catSel.value && item.category !== catSel.value) return false;
+      if (statusSel.value === 'open' && !isOpen(item.deadline)) return false;
+      if (statusSel.value === 'closed' && isOpen(item.deadline)) return false;
+      if (q && !item.title.includes(q) && !item.ministry.includes(q) && !item.id.includes(q) && !item.category.includes(q)) return false;
+      return true;
+    });
+    count.textContent = `該当 ${filtered.length.toLocaleString()} 件（掲載 ${items.length.toLocaleString()} 件中、受付締切が近い順）`;
+    list.replaceChildren();
+    for (const item of filtered) {
+      const card = el('article', 'card');
+      const link = el('a', 'button secondary', '公式ページで意見を提出');
+      link.href = item.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      card.append(
+        el('h3', '', item.title),
+        el('p', 'meta', `状況：${isOpen(item.deadline) ? '募集中' : '締切済'}／カテゴリー：${item.category}`),
+        el('p', 'meta', `所管：${item.ministry}`),
+        el('p', 'meta', `案の公示日：${item.published}／受付締切日時：${item.deadline}／案件番号：${item.id}`),
+        link,
+      );
+      list.append(card);
+    }
+    if (!filtered.length) list.append(el('p', '', '該当する意見募集案件がありません。'));
+  };
+  for (const input of [search, catSel, statusSel]) {
+    input.addEventListener('input', draw);
+    input.addEventListener('change', draw);
+  }
+
+  fetchJson<PublicCommentFile>('data/public-comments.json')
+    .then((data) => {
+      items = data.items;
+      const allCat = el('option', '', 'すべてのカテゴリー'); allCat.value = ''; catSel.append(allCat);
+      for (const cat of [...new Set(items.map((i) => i.category))].sort()) {
+        const opt = el('option', '', cat); opt.value = cat; catSel.append(opt);
+      }
+      status.textContent = `実データ ${items.length.toLocaleString()} 件を読み込みました（取得日：${data.meta.fetched}）。`;
+      metaSlot.replaceChildren(sourceBox(data.meta));
+      draw();
+    })
+    .catch(() => {
+      status.textContent = '実データの読み込みに失敗しました（未取得）。公式ページで確認してください。';
+      metaSlot.replaceChildren(sourceCards());
+    });
+}
+
+
 function renderSources(): void {
   const page = el('section', '');
   page.append(el('h1', '', 'データソース・更新状況'), notice(),
     el('p', '', 'デジタル庁、総務省、内閣府、e-Stat、data.go.jp、自治体公式サイト、自治体オープンデータ、NPO法人ポータルサイトなどを優先して調査します。無断スクレイピングやアクセス制限の回避は行いません。'),
+    el('p', '', '実データ掲載中：総務省「都道府県コード及び市区町村コード」（令和6年1月1日現在、全1,965団体）とデジタル庁「オープンデータ取組済自治体一覧」（2025年10月31日版、掲載1,573件）の統合データ、e-Govパブリック・コメント意見募集案件79件（公式RSS、2026年12月20日取得）。いずれも公共データ利用規約（第1.0版）PDL1.0に基づき出典を表示し、編集・加工した旨を明示しています。利用条件が確認できないデータは取り込まず、公式リンクに留めます。'),
     sourceCards());
   root.replaceChildren(page);
 }
@@ -280,6 +505,8 @@ function route(): void {
   else if (hash.startsWith('#/categories')) renderCategories();
   else if (hash.startsWith('#/post')) renderPost();
   else if (hash.startsWith('#/regions')) renderRegions();
+  else if (hash.startsWith('#/municipalities')) renderMunicipalities();
+  else if (hash.startsWith('#/public-comments')) renderPublicComments();
   else if (hash.startsWith('#/services')) renderServices();
   else if (hash.startsWith('#/volunteers')) renderVolunteers();
   else if (hash.startsWith('#/projects')) renderProjects();
