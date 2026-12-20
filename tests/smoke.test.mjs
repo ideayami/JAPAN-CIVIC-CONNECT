@@ -19,3 +19,11 @@ test('実データUIと出典表示がある', () => {
   assert.match(main, /PDL1\.0/);
   assert.match(main, /1,965/);
 });
+
+test('追加実データUIと出典表示がある', () => {
+  assert.match(main, /public-comment-results\.json/);
+  assert.match(main, /civic-statistics\.json/);
+  assert.match(main, /datagojp-catalog\.json/);
+  assert.match(main, /215件/);
+  assert.match(main, /7,524/);
+});
