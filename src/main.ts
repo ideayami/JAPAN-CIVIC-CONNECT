@@ -184,7 +184,7 @@ function renderHome(): void {
     ['77件', 'e-Govパブリック・コメント意見募集案件（2026年12月21日取得、RSS掲載分）'],
     ['213件', 'e-Govパブリック・コメント結果公示案件（提出意見数付き、2026年12月21日取得）'],
     ['13指標・7,524件', 'ボランティア行動者率・公民館数など市民参加・地域社会の公式統計（統計ダッシュボード）'],
-    ['153件', 'e-Govデータポータルの自治体・NPO・市民参加関連データセット・カタログ（メタデータ、2026年12月21日取得）'],
+    ['210件', 'e-Govデータポータルの自治体・NPO・市民参加・防災・ボランティア関連データセット・カタログ（メタデータ、2026年12月22日取得）'],
   ];
   for (const [value, label] of statData) {
     const card = el('article', 'card stat-card');
@@ -200,7 +200,7 @@ function renderHome(): void {
     ['地域別課題情報', '47都道府県の地域課題', '#/regions'],
     ['自治体データ（実データ）', '全国1,965団体のコード・オープンデータ窓口を検索', '#/municipalities'],
     ['意見募集（実データ）', 'e-Govパブリック・コメント77件を締切順に検索', '#/public-comments'],
-    ['結果公示・統計・カタログ（実データ）', '結果公示213件、公式統計13指標、データセット153件を検索', '#/civic-data'],
+    ['結果公示・統計・カタログ（実データ）', '結果公示213件、公式統計13指標、データセット210件を検索', '#/civic-data'],
     ['分析ダッシュボード', '公式実データの集計（カテゴリー・所管・掲載率・統計最新値）', '#/analysis'],
     ['行政サービス・意見募集', '制度・パブリックコメント検索', '#/services'],
     ['ボランティア・地域イベント', '市民活動への参加', '#/volunteers'],
@@ -412,6 +412,17 @@ function muniType(code: string, name: string): string {
   return ['市', '区', '町', '村'].includes(last) ? last : 'その他';
 }
 
+function downloadCsv(filename: string, header: string[], rows: string[][]): void {
+  const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  const lines = [header.join(','), ...rows.map((r) => r.map(esc).join(','))];
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = el('a', '');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function renderMunicipalities(): void {
   const page = el('section', '');
   page.append(el('h1', '', '全国自治体データ（実データ）'), notice(),
@@ -543,11 +554,19 @@ function renderPublicComments(): void {
   controls.append(search, catSel, statusSel);
   const count = el('p', 'meta', '');
   const list = el('div', 'card-grid');
+  const csvBtn = el('button', 'button secondary', '絞り込み結果をCSVで保存');
+  csvBtn.type = 'button';
   const metaSlot = el('div', '');
-  page.append(status, controls, count, list, metaSlot);
+  page.append(status, controls, count, list, csvBtn, metaSlot);
   root.replaceChildren(page);
 
   let items: PublicComment[] = [];
+  let lastFiltered: PublicComment[] = [];
+  csvBtn.addEventListener('click', () => {
+    downloadCsv('japan-civic-connect-public-comments.csv',
+      ['案件番号', '案件名', 'カテゴリー', '所管', '案の公示日', '受付締切日時', '状況', '公式URL', '出典', '取得日'],
+      lastFiltered.map((i) => [i.id, i.title, i.category, i.ministry, i.published, i.deadline, isOpen(i.deadline) ? '募集中' : '締切済', i.url, 'e-Govパブリック・コメント公式RSS（PDL1.0）', '2026-12-21']));
+  });
   const isOpen = (deadline: string): boolean => {
     const t = Date.parse(deadline.replace(/\//g, '-').replace(' ', 'T') + ':00+09:00');
     return Number.isNaN(t) ? false : t >= Date.now();
@@ -562,6 +581,7 @@ function renderPublicComments(): void {
       if (q && !item.title.includes(q) && !item.ministry.includes(q) && !item.id.includes(q) && !item.category.includes(q)) return false;
       return true;
     });
+    lastFiltered = filtered;
     count.textContent = `該当 ${filtered.length.toLocaleString()} 件（掲載 ${items.length.toLocaleString()} 件中、受付締切が近い順）`;
     list.replaceChildren();
     for (const item of filtered) {
@@ -613,7 +633,7 @@ interface CatalogFile { meta: DataMeta; items: CatalogItem[] }
 function renderCivicData(): void {
   const page = el('section', '');
   page.append(el('h1', '', '結果公示・公式統計・データカタログ（実データ）'), notice(),
-    el('p', '', 'e-Govパブリック・コメントの結果公示案件213件（提出意見数付き）、統計ダッシュボードの市民参加・地域社会に関する公式統計13指標・7,524件、e-Govデータポータルの自治体・NPO・市民参加関連データセット153件のカタログを掲載しています。結果公示・カタログは2026年12月21日、公式統計は2026年12月20日取得のスナップショットです。提出意見数は意見の賛否や住民全体の意思を表すものではありません。'));
+    el('p', '', 'e-Govパブリック・コメントの結果公示案件213件（提出意見数付き）、統計ダッシュボードの市民参加・地域社会に関する公式統計13指標・7,524件、e-Govデータポータルの自治体・NPO・市民参加関連データセット210件のカタログを掲載しています。結果公示は2026年12月21日、カタログは2026年12月22日、公式統計は2026年12月20日取得のスナップショットです。提出意見数は意見の賛否や住民全体の意思を表すものではありません。'));
   const status = el('p', 'meta', '実データを読み込み中です…');
   page.append(status);
 
@@ -633,8 +653,10 @@ function renderCivicData(): void {
   pcControls.append(pcCatSel, pcSortSel);
   const pcCount = el('p', 'meta', '');
   const pcList = el('div', 'card-grid');
+  const pcCsvBtn = el('button', 'button secondary', '結果公示の絞り込み結果をCSVで保存');
+  pcCsvBtn.type = 'button';
   const pcMeta = el('div', '');
-  page.append(pcSearch, pcControls, pcCount, pcList, pcMeta);
+  page.append(pcSearch, pcControls, pcCount, pcList, pcCsvBtn, pcMeta);
 
   // 公式統計
   page.append(el('h2', '', '市民参加・地域社会の公式統計（13指標・7,524件）'));
@@ -645,23 +667,32 @@ function renderCivicData(): void {
   page.append(statSel, statTableWrap, statMeta);
 
   // カタログ
-  page.append(el('h2', '', '自治体・NPO・市民参加関連データセット（153件）'));
+  page.append(el('h2', '', '自治体・NPO・市民参加・防災・ボランティア関連データセット（210件）'));
   const catSearch = el('input', 'input');
   catSearch.placeholder = 'データセット名・提供機関で検索';
   catSearch.setAttribute('aria-label', 'データセットを検索');
+  const catQuerySel = el('select', 'input inline-input');
+  catQuerySel.setAttribute('aria-label', 'カタログ検索語で絞り込み');
   const catCount = el('p', 'meta', '');
   const catList = el('div', 'card-grid');
   const catMeta = el('div', '');
-  page.append(catSearch, catCount, catList, catMeta);
+  page.append(catSearch, catQuerySel, catCount, catList, catMeta);
   root.replaceChildren(page);
 
   let pcItems: PcResult[] = [];
+  let lastPcFiltered: PcResult[] = [];
+  pcCsvBtn.addEventListener('click', () => {
+    downloadCsv('japan-civic-connect-public-comment-results.csv',
+      ['案件番号', '案件名', 'カテゴリー', '所管', '結果公示日', '案の公示日', '受付締切', '命令等の公布日', '提出意見数', '公式URL', '出典', '取得日', '注意'],
+      lastPcFiltered.map((i) => [i.id, i.title, i.category, i.ministry, i.resultDate, i.published, i.deadline, i.promulgated, i.opinions === null ? 'データなし' : String(i.opinions), i.url, 'e-Govパブリック・コメント結果公示RSS（PDL1.0）', '2026-12-21', '提出意見数は賛否や住民全体の意思ではない']));
+  });
   const drawPc = () => {
     const q = pcSearch.value.trim();
     const filtered = pcItems.filter((i) => (!pcCatSel.value || i.category === pcCatSel.value) && (!q || i.title.includes(q) || i.ministry.includes(q) || i.category.includes(q) || i.id.includes(q)));
     if (pcSortSel.value === 'opinions-desc') filtered.sort((a, b) => (b.opinions ?? -1) - (a.opinions ?? -1));
     else if (pcSortSel.value === 'opinions-asc') filtered.sort((a, b) => (a.opinions ?? Number.MAX_SAFE_INTEGER) - (b.opinions ?? Number.MAX_SAFE_INTEGER));
     else filtered.sort((a, b) => b.resultDate.localeCompare(a.resultDate));
+    lastPcFiltered = filtered;
     pcCount.textContent = `該当 ${filtered.length.toLocaleString()} 件（掲載 ${pcItems.length.toLocaleString()} 件中）`;
     pcList.replaceChildren();
     for (const item of filtered.slice(0, 100)) {
@@ -715,7 +746,7 @@ function renderCivicData(): void {
   let catItems: CatalogItem[] = [];
   const drawCat = () => {
     const q = catSearch.value.trim();
-    const filtered = catItems.filter((i) => !q || i.title.includes(q) || i.organization.includes(q) || i.query.includes(q));
+    const filtered = catItems.filter((i) => (!catQuerySel.value || i.query === catQuerySel.value) && (!q || i.title.includes(q) || i.organization.includes(q) || i.query.includes(q)));
     catCount.textContent = `該当 ${filtered.length.toLocaleString()} 件（掲載 ${catItems.length.toLocaleString()} 件中）`;
     catList.replaceChildren();
     for (const item of filtered) {
@@ -733,6 +764,7 @@ function renderCivicData(): void {
     if (!filtered.length) catList.append(el('p', '', '該当するデータセットがありません。'));
   };
   catSearch.addEventListener('input', drawCat);
+  catQuerySel.addEventListener('change', drawCat);
 
   Promise.all([
     fetchJson<PcResultFile>('data/public-comment-results.json'),
@@ -755,9 +787,13 @@ function renderCivicData(): void {
     statMeta.replaceChildren(sourceBox(stats.meta));
     drawStat();
     catItems = cat.items;
+    const allQuery = el('option', '', 'すべての検索語'); allQuery.value = ''; catQuerySel.append(allQuery);
+    for (const q of [...new Set(catItems.map((i) => i.query))]) {
+      const opt = el('option', '', q); opt.value = q; catQuerySel.append(opt);
+    }
     catMeta.replaceChildren(sourceBox(cat.meta));
     drawCat();
-    status.textContent = `実データ 結果公示${pcItems.length.toLocaleString()}件・公式統計${stats.indicators.length}指標・カタログ${catItems.length.toLocaleString()}件を読み込みました（結果公示・カタログ取得日：2026-12-21／公式統計取得日：2026-12-20）。`;
+    status.textContent = `実データ 結果公示${pcItems.length.toLocaleString()}件・公式統計${stats.indicators.length}指標・カタログ${catItems.length.toLocaleString()}件を読み込みました（結果公示取得日：2026-12-21／カタログ取得日：2026-12-22／公式統計取得日：2026-12-20）。`;
   }).catch(() => {
     status.textContent = '実データの読み込みに失敗しました（未取得）。公式ページで確認してください。';
   });
@@ -882,7 +918,7 @@ function renderSources(): void {
   const page = el('section', '');
   page.append(el('h1', '', 'データソース・更新状況'), notice(),
     el('p', '', 'デジタル庁、総務省、内閣府、e-Stat、data.go.jp、自治体公式サイト、自治体オープンデータ、NPO法人ポータルサイトなどを優先して調査します。無断スクレイピングやアクセス制限の回避は行いません。'),
-    el('p', '', '実データ掲載中：総務省「都道府県コード及び市区町村コード」（令和6年1月1日現在、全1,965団体）とデジタル庁「オープンデータ取組済自治体一覧」（2025年10月31日版、掲載1,573件）の統合データ、e-Govパブリック・コメント意見募集案件77件と結果公示案件213件（公式RSS、2026年12月21日取得）、統計ダッシュボードの市民参加・地域社会に関する公式統計13指標・7,524件（e-Stat利用規約、出典統計名併記）、e-Govデータポータルの自治体・NPO・市民参加関連データセット153件のカタログ（2026年12月21日取得）（メタデータのみ、本体の利用条件は個別確認）。自治体・パブリックコメントは公共データ利用規約（第1.0版）PDL1.0、統計はe-Stat利用規約に基づき出典を表示し、編集・加工した旨を明示しています。利用条件が確認できないデータは取り込まず、公式リンクに留めます。'),
+    el('p', '', '実データ掲載中：総務省「都道府県コード及び市区町村コード」（令和6年1月1日現在、全1,965団体）とデジタル庁「オープンデータ取組済自治体一覧」（2025年10月31日版、掲載1,573件）の統合データ、e-Govパブリック・コメント意見募集案件77件と結果公示案件213件（公式RSS、2026年12月21日取得）、統計ダッシュボードの市民参加・地域社会に関する公式統計13指標・7,524件（e-Stat利用規約、出典統計名併記）、e-Govデータポータルの自治体・NPO・市民参加関連データセット210件のカタログ（2026年12月22日取得）（メタデータのみ、本体の利用条件は個別確認）。自治体・パブリックコメントは公共データ利用規約（第1.0版）PDL1.0、統計はe-Stat利用規約に基づき出典を表示し、編集・加工した旨を明示しています。利用条件が確認できないデータは取り込まず、公式リンクに留めます。'),
     sourceCards());
   root.replaceChildren(page);
 }
