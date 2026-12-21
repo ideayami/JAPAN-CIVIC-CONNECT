@@ -9,7 +9,7 @@
     "license": "公共データ利用規約（第1.0版）PDL1.0（出典記載・加工明示）"
    }
   ],
-  "note": "2026-12-21取得時点のスナップショット。RSSは直近公示分を中心に配信されるため、募集中案件の全件ではない。重複を案件番号で除去し、問合せ先の電話番号表記を除く編集・加工を行った（加工主体：JAPAN CIVIC CONNECT）。意見提出は各案件の公式ページから行うこと。締切を過ぎた案件は表示時点で「締切済」と区別する。",
+  "note": "2026-12-21取得時点のスナップショット。RSSは直近公示分を中心に配信されるため、募集中案件の全件ではない。重複を案件番号で除去し、問合せ先（電話番号等）の表記を除く編集・加工（2026-12-22に所管表記の末尾の連絡先断片を除去）を行った（加工主体：JAPAN CIVIC CONNECT）。意見提出は各案件の公式ページから行うこと。締切を過ぎた案件は表示時点で「締切済」と区別する。",
   "count": 77
  },
  "items": [
@@ -17,7 +17,7 @@
    "id": "860202608",
    "title": "危険物の規制に関する政令及び消防法施行令の一部を改正する政令（案）に対する意見公募について",
    "category": "消防",
-   "ministry": "総務省消防庁予防課・危険物保安室\n(",
+   "ministry": "総務省消防庁予防課・危険物保安室",
    "published": "2026/11/21",
    "deadline": "2026/12/21 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=860202608&Mode=0"
@@ -53,7 +53,7 @@
    "id": "145210793",
    "title": "経済構造実態調査規則の一部を改正する省令案に関する意見募集",
    "category": "統計",
-   "ministry": "総務省統計局統計調査部経済統計課\nTEL:",
+   "ministry": "総務省統計局統計調査部経済統計課",
    "published": "2026/11/25",
    "deadline": "2026/12/24 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=145210793&Mode=0"
@@ -62,7 +62,7 @@
    "id": "155260940",
    "title": "「自動車特定整備事業者が事業場以外の場所において特定整備を行う場合の実施規程」の一部を改正する告示案・通達案について",
    "category": "陸運",
-   "ministry": "国土交通省　物流・自動車局　自動車整備課",
+   "ministry": "国土交通省 物流・自動車局 自動車整備課",
    "published": "2026/11/25",
    "deadline": "2026/12/25 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=155260940&Mode=0"
@@ -71,7 +71,7 @@
    "id": "670000140",
    "title": "港則法施行規則第十一条第一項の規定による進路を他の船舶に知らせるために船舶自動識別装置の目的地に関する情報として送信する記号の一部を改正する告示案に関するパブリックコメントの募集について",
    "category": "海運",
-   "ministry": "海上保安庁交通部航行安全課（０３－３５９１－６３６１）",
+   "ministry": "海上保安庁交通部航行安全課",
    "published": "2026/11/25",
    "deadline": "2026/12/25 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=670000140&Mode=0"
@@ -98,7 +98,7 @@
    "id": "095260960",
    "title": "人工衛星等の打上げ及び人工衛星の管理に関する法律等の一部を改正する法律（令和八年法律第三十九号）の施行に伴う人工衛星等の打上げ及び人工衛星の管理に関する法律施行規則及び宇宙資源の探査及び開発に関する事業活動の促進に関する法律施行規則の一部を改正する内閣府令（案）等に係る意見募集について",
    "category": "その他",
-   "ministry": "内閣府宇宙開発戦略推進事務局　宇宙活動法担当",
+   "ministry": "内閣府宇宙開発戦略推進事務局 宇宙活動法担当",
    "published": "2026/11/27",
    "deadline": "2026/12/28 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=095260960&Mode=0"
@@ -107,7 +107,7 @@
    "id": "155260822",
    "title": "秩父鉄道株式会社の鉄道事業の旅客運賃上限変更認可申請について",
    "category": "陸運",
-   "ministry": "国土交通省関東運輸局鉄道部監理課意見募集担当（電話番号０４５－２１１－７２３９）",
+   "ministry": "国土交通省関東運輸局鉄道部監理課意見募集担当",
    "published": "2026/12/14",
    "deadline": "2026/12/29 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=155260822&Mode=0"
@@ -125,7 +125,7 @@
    "id": "225026073",
    "title": "「スタートアップ企業向け融資の持続的・安定的な発展に向けた考え方」（案）の公表について",
    "category": "金融、保険",
-   "ministry": "金融庁　Tel：",
+   "ministry": "金融庁 Tel：",
    "published": "2026/12/04",
    "deadline": "2027/01/03 17:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=225026073&Mode=0"
@@ -170,7 +170,7 @@
    "id": "300080360",
    "title": "「民事関係手続等における情報通信技術の活用等の推進を図るための関係法律の整備に関する法律の施行に伴う関係政令の整備に関する政令案」に関する意見募集",
    "category": "民事",
-   "ministry": "法務省民事局参事官室\nＴＥＬ：０３－３５８０－４１１１（内線５９６７）",
+   "ministry": "法務省民事局参事官室",
    "published": "2026/12/01",
    "deadline": "2027/01/04 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=300080360&Mode=0"
@@ -188,7 +188,7 @@
    "id": "225026074",
    "title": "「自己資本比率規制（第１の柱・第３の柱）に関する告示」等の一部改正（案）の公表について",
    "category": "金融、保険",
-   "ministry": "金融庁　Tel：",
+   "ministry": "金融庁 Tel：",
    "published": "2026/12/08",
    "deadline": "2027/01/08 15:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=225026074&Mode=0"
@@ -197,7 +197,7 @@
    "id": "198026106",
    "title": "放射性同位元素等の規制に関する法律施行規則の一部を改正する規則（案）等に対する意見公募について",
    "category": "工業",
-   "ministry": "原子力規制庁　長官官房放射線防護グループ放射線規制部門\n電話（直通）：",
+   "ministry": "原子力規制庁 長官官房放射線防護グループ放射線規制部門",
    "published": "2026/12/10",
    "deadline": "2027/01/09 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=198026106&Mode=0"
@@ -206,7 +206,7 @@
    "id": "198026203",
    "title": "放射性同位元素等の規制に関する法律施行規則の一部を改正する規則（案）等に対する意見公募について",
    "category": "工業",
-   "ministry": "原子力規制庁　長官官房放射線防護グループ放射線規制部門\n電話（直通）：",
+   "ministry": "原子力規制庁 長官官房放射線防護グループ放射線規制部門",
    "published": "2026/12/10",
    "deadline": "2027/01/09 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=198026203&Mode=0"
@@ -224,7 +224,7 @@
    "id": "595320131",
    "title": "発電用火力設備の技術基準の解釈の一部を改正する規程",
    "category": "工業",
-   "ministry": "経済産業省　産業保安・安全グループ　電力安全課",
+   "ministry": "経済産業省 産業保安・安全グループ 電力安全課",
    "published": "2026/12/11",
    "deadline": "2027/01/09 10:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=595320131&Mode=0"
@@ -305,7 +305,7 @@
    "id": "595320128",
    "title": "旧簡易ガスみなしガス小売事業者の指定旧供給地点の指定の解除（近畿経済産業局所管分）（令和８年１１月報告分）に対する意見公募要領",
    "category": "工業",
-   "ministry": "近畿経済産業局 資源エネルギー環境部\n電力・ガス事業課 パブリックコメント担当",
+   "ministry": "近畿経済産業局 資源エネルギー環境部",
    "published": "2026/12/11",
    "deadline": "2027/01/11 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=595320128&Mode=0"
@@ -314,7 +314,7 @@
    "id": "595320130",
    "title": "経済連携協定に基づく特定原産地証明書の発給等に関する法律施行令の一部を改正する政令案に対する意見募集について",
    "category": "外国為替、貿易",
-   "ministry": "経済産業省貿易経済安全保障局原産地証明室　\nパブリックコメント担当",
+   "ministry": "経済産業省貿易経済安全保障局原産地証明室",
    "published": "2026/12/11",
    "deadline": "2027/01/11 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=595320130&Mode=0"
@@ -323,7 +323,7 @@
    "id": "155260942",
    "title": "道路運送車両法施行規則の一部を改正する省令案に関する意見募集について",
    "category": "陸運",
-   "ministry": "国土交通省　物流・自動車局　自動車整備課",
+   "ministry": "国土交通省 物流・自動車局 自動車整備課",
    "published": "2026/12/11",
    "deadline": "2027/01/11 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=155260942&Mode=0"
@@ -377,7 +377,7 @@
    "id": "185001519",
    "title": "学校教育法施行規則及び高等学校通信教育規程の一部を改正する省令案並びに高等学校の通信教育の適正な実施及び運営の確保のための基本的な指針案に関するパブリック・コメント（意見公募手続）の実施について",
    "category": "教育",
-   "ministry": "文部科学省初等中等教育局高等学校振興課（",
+   "ministry": "文部科学省初等中等教育局高等学校振興課",
    "published": "2026/12/15",
    "deadline": "2027/01/13 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=185001519&Mode=0"
@@ -404,7 +404,7 @@
    "id": "195260087",
    "title": "「農林水産大臣がその生産又は流通を所管する遺伝子組換え植物に係る第一種使用規程の承認の申請について」の一部改正案についての意見の募集（パブリック・コメント）について",
    "category": "環境保全",
-   "ministry": "環境省自然環境局野生生物課外来生物対策室（",
+   "ministry": "環境省自然環境局野生生物課外来生物対策室",
    "published": "2026/12/15",
    "deadline": "2027/01/14 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=195260087&Mode=0"
@@ -476,7 +476,7 @@
    "id": "595320132",
    "title": "旧簡易ガスみなしガス小売事業者の指定旧供給地点の指定の解除（関東経済産業局所管分・令和8年11月報告分）に対する意見の募集について",
    "category": "工業",
-   "ministry": "関東経済産業局資源エネルギー環境部ガス事業課\n旧簡易ガスみなしガス小売事業者の指定旧供給地点の指定の解除　パブリックコメント担当",
+   "ministry": "関東経済産業局資源エネルギー環境部ガス事業課",
    "published": "2026/12/15",
    "deadline": "2027/01/15 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=595320132&Mode=0"
@@ -494,7 +494,7 @@
    "id": "495260302",
    "title": "職業能力開発促進法施行規則及び職業能力開発促進法第四十七条第一項に規定する指定試験機関の指定に関する省令の一部を改正する省令案に関する御意見の募集について",
    "category": "労働",
-   "ministry": "厚生労働省人材開発統括官付能力評価担当参事官室\n代表番号：",
+   "ministry": "厚生労働省人材開発統括官付能力評価担当参事官室",
    "published": "2026/12/14",
    "deadline": "2027/01/16 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=495260302&Mode=0"
@@ -503,7 +503,7 @@
    "id": "495260303",
    "title": "厚生労働大臣が定める手数料の額の一部を改正する告示案に関する御意見の募集について",
    "category": "労働",
-   "ministry": "厚生労働省人材開発統括官付能力評価担当参事官室\n代表番号：",
+   "ministry": "厚生労働省人材開発統括官付能力評価担当参事官室",
    "published": "2026/12/14",
    "deadline": "2027/01/16 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=495260303&Mode=0"
@@ -566,7 +566,7 @@
    "id": "145210815",
    "title": "地方公共団体情報システムの標準化に関する法律第二条第一項に規定する標準化対象事務を定める政令に規定するデジタル庁令・総務省令で定める事務を定める命令第三条各号に規定する事務の処理に係るシステムに必要とされる機能等に関する標準化基準を定める省令第四条及び第五条の規定に基づき、第四条に規定する機能要件の標準の細目並びに実装区分及び適合基準日並びに第五条に規定する帳票要件の標準の細目並びに実装区分及び適合基準日を定める告示の一部を改正する告示（案）に対する意見募集について",
    "category": "地方自治",
-   "ministry": "総務省自治行政局住民制度課デジタル基盤推進室（",
+   "ministry": "総務省自治行政局住民制度課デジタル基盤推進室",
    "published": "2026/12/19",
    "deadline": "2027/01/18 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=145210815&Mode=0"
@@ -575,7 +575,7 @@
    "id": "145210816",
    "title": "地方公共団体情報システムの標準化に関する法律第二条第一項に規定する標準化対象事務を定める政令に規定するデジタル庁令・総務省令で定める事務を定める命令第四条各号及び第七条第二号に規定する事務の処理に係るシステムに必要とされる機能等に関する標準化基準を定める省令の一部を改正する省令（案）等に対する意見募集について",
    "category": "地方自治",
-   "ministry": "総務省自治行政局住民制度課デジタル基盤推進室（",
+   "ministry": "総務省自治行政局住民制度課デジタル基盤推進室",
    "published": "2026/12/19",
    "deadline": "2027/01/18 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=145210816&Mode=0"
@@ -584,7 +584,7 @@
    "id": "145210811",
    "title": "住民基本台帳法施行令等の一部を改正する政令（案）に対する意見募集",
    "category": "地方自治",
-   "ministry": "総務省自治行政局住民制度課（",
+   "ministry": "総務省自治行政局住民制度課",
    "published": "2026/12/15",
    "deadline": "2027/01/18 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=145210811&Mode=0"
@@ -611,7 +611,7 @@
    "id": "145210814",
    "title": "「デジタル空間における情報流通の諸課題への対処に関する検討会　権利侵害情報への対処の強化等に関する報告書（案）」についての意見募集",
    "category": "電気通信",
-   "ministry": "総務省情報流通行政局情報流通振興課制度企画室\nTEL:",
+   "ministry": "総務省情報流通行政局情報流通振興課制度企画室",
    "published": "2026/12/19",
    "deadline": "2027/01/18 23:59",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=145210814&Mode=0"
@@ -647,7 +647,7 @@
    "id": "640230106",
    "title": "産業競争力強化法施行規則の一部を改正する命令（案）等に対する意見公募について",
    "category": "産業一般",
-   "ministry": "中小企業庁　経営支援部　創業・新事業促進室",
+   "ministry": "中小企業庁 経営支援部 創業・新事業促進室",
    "published": "2026/12/16",
    "deadline": "2027/01/20 17:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=640230106&Mode=0"
@@ -674,7 +674,7 @@
    "id": "195260091",
    "title": "「ポリ塩化ビフェニル廃棄物の適正な処理の推進に関する特別措置法及び中間貯蔵・環境安全事業株式会社法の一部を改正する法律の一部の施行に伴う関係政令の整備等に関する政令案」に対する御意見の募集（パブリック・コメント）について",
    "category": "環境保全",
-   "ministry": "環境省環境再生・資源循環局\nポリ塩化ビフェニル廃棄物処理推進室（",
+   "ministry": "環境省環境再生・資源循環局",
    "published": "2026/12/21",
    "deadline": "2027/01/21 00:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=195260091&Mode=0"
@@ -683,7 +683,7 @@
    "id": "225026075",
    "title": "令和8年犯収法改正に係る規則（案）に対するパブリックコメントの実施について",
    "category": "金融、保険",
-   "ministry": "金融庁　Tel",
+   "ministry": "金融庁 Tel",
    "published": "2026/12/15",
    "deadline": "2027/01/22 12:00",
    "url": "https://public-comment.e-gov.go.jp/servlet/Public?CLASSNAME=PCMMSTDETAIL&id=225026075&Mode=0"
