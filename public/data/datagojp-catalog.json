@@ -1,1 +1,1799 @@
-{"meta":{"title":"e-Govデータポータル 市民参加・自治体関連データセット・カタログ","fetched":"2026-12-20","sources":[{"name":"e-Govデータポータル（data.go.jp）CKAN API package_search","url":"https://data.e-gov.go.jp/","license":"カタログのメタデータのみ収録。各データセット本体の利用条件は個別確認が必要"}],"note":"「自治体」「NPO法人」「市民参加」「パブリックコメント」検索の上位15件ずつから重複を除いたメタデータ。検索結果の総件数はsearchCountsに記録。データセット本体は取り込んでおらず、利用前に各データセットの利用条件を確認すること。","count":58,"searchCounts":{"自治体":3035,"NPO法人":1284,"市民参加":1910,"パブリックコメント":1890}},"items":[{"query":"自治体","title":"「地域における家庭教育支援の取組に関する調査」の結果（令和２年度）","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2024-04-30","url":"https://data.e-gov.go.jp/data/dataset/mext_20240430_0001"},{"query":"自治体","title":"ESRI Discussion Paper No.154","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-06","url":"https://data.e-gov.go.jp/data/dataset/cao_20151013_0272"},{"query":"自治体","title":"令和6年度「家庭教育支援推進のための調査研究（家庭教育支援チーム充実のための調査研究）」について","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2025-05-01","url":"https://data.e-gov.go.jp/data/dataset/mext_20250501_0003"},{"query":"自治体","title":"国際都市間協働によるアジア途上国都市の低炭素型発展に関する研究_地球環境戦略研究機関_加藤　久和_平成23年度_環境研究総合推進費終了成果報告書(E-0906)","organization":"環境省","license":null,"formats":["HTML","PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170508_0315"},{"query":"自治体","title":"ESRI Discussion Paper No.155","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-05","url":"https://data.e-gov.go.jp/data/dataset/cao_20151013_0271"},{"query":"自治体","title":"オープンデータの取組に関する自治体アンケート結果","organization":"デジタル庁","license":null,"formats":["CSV","MD","PDF","PPTX","XLSX"],"modified":"2025-10-02","url":"https://data.e-gov.go.jp/data/dataset/digi_20220315_0066"},{"query":"自治体","title":"家庭系有害廃棄物(HHW)の現状把握と回収システム構築のための研究_北海道大学_松藤　敏彦_平成25年度_環境研究総合推進費終了成果報告書(3K113023)","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170508_0118"},{"query":"自治体","title":"令和5年度「家庭教育の総合的推進に関する調査研究（民間による家庭教育支援）」報告書（令和6年3月）","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2025-05-01","url":"https://data.e-gov.go.jp/data/dataset/mext_20240430_0005"},{"query":"自治体","title":"「レジリエントシティ政策モデル」の開発とその実装化に関する研究_名古屋大学_竹内 恒夫 _平成27年度_環境研究総合推進費終了成果報告書(1-1304)","organization":"環境省","license":null,"formats":["HTML","PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170207_0016"},{"query":"自治体","title":"オープンデータ100","organization":"デジタル庁","license":null,"formats":["PDF"],"modified":"2025-10-02","url":"https://data.e-gov.go.jp/data/dataset/digi_20220315_0062"},{"query":"自治体","title":"資源性廃棄物の不適切分別を招く心理要因の構造化と分別改善化手法の提言_東京工業大学_高橋　史武_平成25年度_環境研究総合推進費終了成果報告書(3K113026)","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170508_0121"},{"query":"自治体","title":"有害危険な製品・部材の安全で効果的な回収・リサイクルシステムの構築_国立環境研究所_寺園　淳_平成25年度_環境研究総合推進費終了成果報告書(3K113011)","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170508_0109"},{"query":"自治体","title":"ESRI Discussion Paper No.157","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-06","url":"https://data.e-gov.go.jp/data/dataset/cao_20151013_0269"},{"query":"自治体","title":"地域におけるバイオマス利活用の事業、経済性分析シナリオの研究_九州大学_近藤　加代子_平成24年度_環境研究総合推進費終了成果報告書(K2417)","organization":"環境省","license":null,"formats":["HTML","PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170508_0208"},{"query":"自治体","title":"情報通信白書_平成14年版","organization":"総務省","license":null,"formats":["HTML","PDF","XLS"],"modified":"2023-06-14","url":"https://data.e-gov.go.jp/data/dataset/soumu_20140909_0104"},{"query":"NPO法人","title":"ESRI Discussion Paper No.125","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-09","url":"https://data.e-gov.go.jp/data/dataset/cao_20151013_0301"},{"query":"NPO法人","title":"国の災害用備蓄食品の有効活用の取組みについて","organization":"財務省","license":null,"formats":["HTML"],"modified":"2026-06-10","url":"https://data.e-gov.go.jp/data/dataset/mof_20220520_0031"},{"query":"NPO法人","title":"介護・高齢者福祉_地域包括ケアシステム_５．生活支援サービスの充実と高齢者の社会参加","organization":"厚生労働省","license":null,"formats":["HTML","PDF"],"modified":"2023-06-06","url":"https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1153"},{"query":"NPO法人","title":"生涯学習施策に関する調査研究_平成22年度_女性の生涯学習に関する調査研究","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-03-30","url":"https://data.e-gov.go.jp/data/dataset/mext_20140912_0885"},{"query":"NPO法人","title":"サイト番号","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-28","url":"https://data.e-gov.go.jp/data/dataset/env_20140904_0775"},{"query":"NPO法人","title":"予算_平成27年度","organization":"復興庁","license":null,"formats":["HTML","PDF"],"modified":"2023-05-31","url":"https://data.e-gov.go.jp/data/dataset/reconstruction_20170314_0003"},{"query":"NPO法人","title":"生涯学習施策に関する調査研究_平成26年度_平成26年度開かれた大学づくりに関する調査研究","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-03-30","url":"https://data.e-gov.go.jp/data/dataset/mext_20220707_0006"},{"query":"NPO法人","title":"平成２０年版 首都圏白書","organization":"国土交通省","license":null,"formats":["HTML","PDF"],"modified":"2023-05-31","url":"https://data.e-gov.go.jp/data/dataset/mlit_20140919_0020"},{"query":"NPO法人","title":"内閣府の災害用備蓄食品の有効活用について（2021年5月27日～6月2日提供分）","organization":"内閣府","license":null,"formats":["PDF"],"modified":"2023-04-05","url":"https://data.e-gov.go.jp/data/dataset/cao_20220707_0093"},{"query":"NPO法人","title":"内閣府の災害用備蓄食品の有効活用について（2021年5月27日～6月2日提供分）","organization":"内閣府","license":null,"formats":["PDF"],"modified":"2023-04-05","url":"https://data.e-gov.go.jp/data/dataset/cao_20220707_0060"},{"query":"NPO法人","title":"生涯学習施策に関する調査研究_平成27年度_平成27年度開かれた大学づくりに関する調査研究","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-03-30","url":"https://data.e-gov.go.jp/data/dataset/mext_20220707_0007"},{"query":"NPO法人","title":"生涯学習施策に関する調査研究_平成25年度_平成25年度開かれた大学づくりに関する調査研究","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-03-30","url":"https://data.e-gov.go.jp/data/dataset/mext_20220707_0005"},{"query":"NPO法人","title":"生涯学習施策に関する調査研究_平成29年度_平成29年度開かれた大学づくりに関する調査研究","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-04-27","url":"https://data.e-gov.go.jp/data/dataset/mext_20220707_0008"},{"query":"NPO法人","title":"生涯学習施策に関する調査研究_平成24年度_平成24年度開かれた大学づくりに関する調査研究","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-03-30","url":"https://data.e-gov.go.jp/data/dataset/mext_20140912_0869"},{"query":"市民参加","title":"地域社会における温暖化影響の総合的評価と適応政策に関する研究-法政大学_田中 充_平成26年度_環境研究総合推進費終了成果報告書(S-8-2(1))","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-27","url":"https://data.e-gov.go.jp/data/dataset/env_20170508_0011"},{"query":"市民参加","title":"原子力白書（平成16年版)","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-13","url":"https://data.e-gov.go.jp/data/dataset/cao_20140904_0496"},{"query":"市民参加","title":"原子力白書（平成15年版)","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-07","url":"https://data.e-gov.go.jp/data/dataset/cao_20140904_0498"},{"query":"市民参加","title":"ESRI Discussion Paper No.260","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-07","url":"https://data.e-gov.go.jp/data/dataset/cao_20151013_0166"},{"query":"市民参加","title":"情報通信白書_平成27年版(2)","organization":"総務省","license":null,"formats":["HTML"],"modified":"2023-06-05","url":"https://data.e-gov.go.jp/data/dataset/soumu_20201117_0001"},{"query":"市民参加","title":"原子力白書（平成17年版)","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-05","url":"https://data.e-gov.go.jp/data/dataset/cao_20140904_0495"},{"query":"市民参加","title":"情報通信白書_平成27年版(3)","organization":"総務省","license":null,"formats":["HTML"],"modified":"2023-06-05","url":"https://data.e-gov.go.jp/data/dataset/soumu_20201117_0002"},{"query":"市民参加","title":"情報通信白書_平成27年版(1)","organization":"総務省","license":null,"formats":["HTML","PDF"],"modified":"2023-06-06","url":"https://data.e-gov.go.jp/data/dataset/soumu_20151130_0000"},{"query":"市民参加","title":"昭和60年版 犯罪白書","organization":"法務省","license":null,"formats":["HTML"],"modified":"2023-05-29","url":"https://data.e-gov.go.jp/data/dataset/moj_20140901_0025"},{"query":"市民参加","title":"社会教育_図書館の振興_「地域の図書館サービス充実支援事業」に関する調査結果報告書（平成21年3月）","organization":"文部科学省","license":null,"formats":["PDF"],"modified":"2023-04-27","url":"https://data.e-gov.go.jp/data/dataset/mext_20140912_0861"},{"query":"市民参加","title":"自然環境保全基礎調査マスタープラン 令和５～14（2023～2032）年度","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-28","url":"https://data.e-gov.go.jp/data/dataset/env_20240301_0002"},{"query":"市民参加","title":"平成13年度_平成１４年度環境省重点施策（平成１３年８月）","organization":"環境省","license":null,"formats":["PDF"],"modified":"2025-10-28","url":"https://data.e-gov.go.jp/data/dataset/env_20140904_0683"},{"query":"市民参加","title":"ESRI Discussion Paper No.213","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-07","url":"https://data.e-gov.go.jp/data/dataset/cao_20151013_0213"},{"query":"市民参加","title":"原子力白書（平成18年版)","organization":"内閣府","license":null,"formats":["HTML","PDF"],"modified":"2023-06-06","url":"https://data.e-gov.go.jp/data/dataset/cao_20140904_0493"},{"query":"パブリックコメント","title":"第189回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-05-29","url":"https://data.e-gov.go.jp/data/dataset/clb_20181122_0007"},{"query":"パブリックコメント","title":"第193回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-06-05","url":"https://data.e-gov.go.jp/data/dataset/clb_20181122_0003"},{"query":"パブリックコメント","title":"第204回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-05-31","url":"https://data.e-gov.go.jp/data/dataset/clb_20210527_0001"},{"query":"パブリックコメント","title":"第196回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-06-09","url":"https://data.e-gov.go.jp/data/dataset/clb_20180907_0001"},{"query":"パブリックコメント","title":"第190回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-06-09","url":"https://data.e-gov.go.jp/data/dataset/clb_20181122_0006"},{"query":"パブリックコメント","title":"第208回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-05-25","url":"https://data.e-gov.go.jp/data/dataset/clb_20220509_0001"},{"query":"パブリックコメント","title":"第201回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-05-25","url":"https://data.e-gov.go.jp/data/dataset/clb_20210222_0004"},{"query":"パブリックコメント","title":"第198回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":[" ","HTML"],"modified":"2023-06-01","url":"https://data.e-gov.go.jp/data/dataset/clb_20191025_0002"},{"query":"パブリックコメント","title":"平成26年版厚生労働白書_図表_第2部","organization":"厚生労働省","license":null,"formats":["GIF","HTML","XLS"],"modified":"2023-05-25","url":"https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0215"},{"query":"パブリックコメント","title":"第192回国会での内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-06-08","url":"https://data.e-gov.go.jp/data/dataset/clb_20181122_0004"},{"query":"パブリックコメント","title":"第177回での東日本大震災関連の内閣提出法律案","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-06-02","url":"https://data.e-gov.go.jp/data/dataset/clb_20190201_0016"},{"query":"パブリックコメント","title":"平成26年版厚生労働白書_図表_第1部_第3章","organization":"厚生労働省","license":null,"formats":["GIF","HTML","XLS"],"modified":"2023-06-01","url":"https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0214"},{"query":"パブリックコメント","title":"第193回国会での提出条約","organization":"内閣法制局","license":null,"formats":["HTML"],"modified":"2023-05-25","url":"https://data.e-gov.go.jp/data/dataset/clb_20181122_0013"},{"query":"パブリックコメント","title":"平成26年版厚生労働白書_図表_第1部_第2章_第2節","organization":"厚生労働省","license":null,"formats":["GIF","HTML","XLS"],"modified":"2023-05-31","url":"https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0212"},{"query":"パブリックコメント","title":"平成28年版厚生労働白書_本編図表バックデータ_資料編_第1部_第4章_第3節","organization":"厚生労働省","license":null,"formats":["GIF","HTML","XLS"],"modified":"2023-06-01","url":"https://data.e-gov.go.jp/data/dataset/mhlw_20170209_0011"}]}
+{
+ "meta": {
+  "title": "e-Govデータポータル 市民参加・自治体関連データセット・カタログ",
+  "fetched": "2026-12-21",
+  "sources": [
+   {
+    "name": "e-Govデータポータル（data.go.jp）CKAN API package_search",
+    "url": "https://data.e-gov.go.jp/",
+    "license": "カタログのメタデータのみ収録。各データセット本体の利用条件は個別確認が必要"
+   }
+  ],
+  "note": "「自治体」「NPO法人」「市民参加」「パブリックコメント」検索の上位40件ずつから重複を除いたメタデータ。検索結果の総件数はsearchCountsに記録。データセット本体は取り込んでおらず、利用前に各データセットの利用条件を確認すること。",
+  "count": 153,
+  "searchCounts": {
+   "自治体": 3038,
+   "NPO法人": 1285,
+   "市民参加": 1914,
+   "パブリックコメント": 1891
+  }
+ },
+ "items": [
+  {
+   "query": "自治体",
+   "title": "「地域における家庭教育支援の取組に関する調査」の結果（令和２年度）",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2024-04-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20240430_0001"
+  },
+  {
+   "query": "自治体",
+   "title": "ESRI Discussion Paper No.154",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0272"
+  },
+  {
+   "query": "自治体",
+   "title": "令和6年度「家庭教育支援推進のための調査研究（家庭教育支援チーム充実のための調査研究）」について",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-05-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20250501_0003"
+  },
+  {
+   "query": "自治体",
+   "title": "国際都市間協働によるアジア途上国都市の低炭素型発展に関する研究_地球環境戦略研究機関_加藤　久和_平成23年度_環境研究総合推進費終了成果報告書(E-0906)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0315"
+  },
+  {
+   "query": "自治体",
+   "title": "オープンデータの取組に関する自治体アンケート結果",
+   "organization": "デジタル庁",
+   "license": null,
+   "formats": [
+    "CSV",
+    "MD",
+    "PDF",
+    "PPTX",
+    "XLSX"
+   ],
+   "modified": "2025-10-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/digi_20220315_0066"
+  },
+  {
+   "query": "自治体",
+   "title": "ESRI Discussion Paper No.155",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0271"
+  },
+  {
+   "query": "自治体",
+   "title": "家庭系有害廃棄物(HHW)の現状把握と回収システム構築のための研究_北海道大学_松藤　敏彦_平成25年度_環境研究総合推進費終了成果報告書(3K113023)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0118"
+  },
+  {
+   "query": "自治体",
+   "title": "令和5年度「家庭教育の総合的推進に関する調査研究（民間による家庭教育支援）」報告書（令和6年3月）",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-05-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20240430_0005"
+  },
+  {
+   "query": "自治体",
+   "title": "「レジリエントシティ政策モデル」の開発とその実装化に関する研究_名古屋大学_竹内 恒夫 _平成27年度_環境研究総合推進費終了成果報告書(1-1304)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170207_0016"
+  },
+  {
+   "query": "自治体",
+   "title": "オープンデータ100",
+   "organization": "デジタル庁",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/digi_20220315_0062"
+  },
+  {
+   "query": "自治体",
+   "title": "資源性廃棄物の不適切分別を招く心理要因の構造化と分別改善化手法の提言_東京工業大学_高橋　史武_平成25年度_環境研究総合推進費終了成果報告書(3K113026)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0121"
+  },
+  {
+   "query": "自治体",
+   "title": "有害危険な製品・部材の安全で効果的な回収・リサイクルシステムの構築_国立環境研究所_寺園　淳_平成25年度_環境研究総合推進費終了成果報告書(3K113011)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0109"
+  },
+  {
+   "query": "自治体",
+   "title": "ESRI Discussion Paper No.157",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0269"
+  },
+  {
+   "query": "自治体",
+   "title": "地域におけるバイオマス利活用の事業、経済性分析シナリオの研究_九州大学_近藤　加代子_平成24年度_環境研究総合推進費終了成果報告書(K2417)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0208"
+  },
+  {
+   "query": "自治体",
+   "title": "情報通信白書_平成14年版",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF",
+    "XLS"
+   ],
+   "modified": "2023-06-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20140909_0104"
+  },
+  {
+   "query": "自治体",
+   "title": "電池の循環・廃棄システム構築に向けた環境負荷解析及び政策比較研究_京都大学_浅利　美鈴_平成25年度_環境研究総合推進費終了成果報告書(3K113012)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0110"
+  },
+  {
+   "query": "自治体",
+   "title": "生活保護・福祉一般_生活困窮者自立支援制度_３．関連情報_参考資料（Ｑ＆Ａ）",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1107"
+  },
+  {
+   "query": "自治体",
+   "title": "生涯学習施策に関する調査研究_平成24年度_人材認証制度のニーズ及びマッチングに関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0868"
+  },
+  {
+   "query": "自治体",
+   "title": "災害廃棄物対応力向上のための中小規模自治体向けマネジメント手法の開発_国立環境研究所_多島 良_平成30年度_環境研究総合推進費実施課題(1-1803)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2026-01-16",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20200528_0059"
+  },
+  {
+   "query": "自治体",
+   "title": "オープンデータの地方公共団体手引書",
+   "organization": "デジタル庁",
+   "license": null,
+   "formats": [
+    "DOCX",
+    "PPTX"
+   ],
+   "modified": "2026-01-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/basic"
+  },
+  {
+   "query": "自治体",
+   "title": "第360回 個人情報保護委員会",
+   "organization": "個人情報保護委員会",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2026-09-03",
+   "url": "https://data.e-gov.go.jp/data/dataset/ppc_20260803_0002"
+  },
+  {
+   "query": "自治体",
+   "title": "ESRI Discussion Paper No.213",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0213"
+  },
+  {
+   "query": "自治体",
+   "title": "社会教育_図書館の振興_図書館・博物館等への指定管理者制度導入に関する調査研究報告書",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0857"
+  },
+  {
+   "query": "自治体",
+   "title": "オープンデータをはじめよう～地方公共団体のための最初の手引書～",
+   "organization": "デジタル庁",
+   "license": null,
+   "formats": [
+    "PPTX"
+   ],
+   "modified": "2025-11-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/digi_20220315_0072"
+  },
+  {
+   "query": "自治体",
+   "title": "生活保護・福祉一般_ホームレス対策",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1110"
+  },
+  {
+   "query": "自治体",
+   "title": "Ｂ型肝炎訴訟について_検討会提言及び今後の取組",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2026-11-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_0871"
+  },
+  {
+   "query": "自治体",
+   "title": "防災白書_平成21年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0478"
+  },
+  {
+   "query": "自治体",
+   "title": "SDGs 目標達成に向けた統合的実施方法の包括的検討_国立環境研究所_藤田 壮_平成30年度_環境研究総合推進費実施課題(1-1801)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2026-01-16",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20200528_0057"
+  },
+  {
+   "query": "自治体",
+   "title": "情報通信白書_平成23年版",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "DOCX",
+    "HTML",
+    "PDF",
+    "ZIP"
+   ],
+   "modified": "2023-05-26",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20140909_0086"
+  },
+  {
+   "query": "自治体",
+   "title": "防災白書_平成22年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0477"
+  },
+  {
+   "query": "自治体",
+   "title": "防災白書_平成20年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0479"
+  },
+  {
+   "query": "自治体",
+   "title": "情報通信白書_平成29年版（２）",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20180312_0013"
+  },
+  {
+   "query": "自治体",
+   "title": "情報通信白書_平成25年版",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "DOCX",
+    "HTML",
+    "PDF",
+    "ZIP"
+   ],
+   "modified": "2023-06-10",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20140909_0082"
+  },
+  {
+   "query": "自治体",
+   "title": "地域社会における温暖化影響の総合的評価と適応政策に関する研究-法政大学_田中 充_平成26年度_環境研究総合推進費終了成果報告書(S-8-2(1))",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0011"
+  },
+  {
+   "query": "自治体",
+   "title": "「家庭教育の総合的推進に関する調査研究～保護者等への学習機会の提供に関する実態調査～」報告書（平成26年度）",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20200204_0004"
+  },
+  {
+   "query": "自治体",
+   "title": "行政事業レビュー_平成24年度",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "PDF",
+    "XLSX"
+   ],
+   "modified": "2023-06-16",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20140909_0352"
+  },
+  {
+   "query": "自治体",
+   "title": "防災白書_平成19年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0480"
+  },
+  {
+   "query": "自治体",
+   "title": "行政事業レビュー_平成26年度_公開プロセス",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "EXE",
+    "PDF"
+   ],
+   "modified": "2023-04-20",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20141128_0036"
+  },
+  {
+   "query": "自治体",
+   "title": "生活保護・福祉一般_生活困窮者自立支援制度_１．新制度について",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1103"
+  },
+  {
+   "query": "自治体",
+   "title": "生涯学習施策に関する調査研究_平成22年度_人材認証制度の現状及び課題分析に関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0876"
+  },
+  {
+   "query": "NPO法人",
+   "title": "ESRI Discussion Paper No.125",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-09",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0301"
+  },
+  {
+   "query": "NPO法人",
+   "title": "国の災害用備蓄食品の有効活用の取組みについて",
+   "organization": "財務省",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2026-06-10",
+   "url": "https://data.e-gov.go.jp/data/dataset/mof_20220520_0031"
+  },
+  {
+   "query": "NPO法人",
+   "title": "介護・高齢者福祉_地域包括ケアシステム_５．生活支援サービスの充実と高齢者の社会参加",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1153"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生涯学習施策に関する調査研究_平成22年度_女性の生涯学習に関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0885"
+  },
+  {
+   "query": "NPO法人",
+   "title": "サイト番号",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-28",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20140904_0775"
+  },
+  {
+   "query": "NPO法人",
+   "title": "予算_平成27年度",
+   "organization": "復興庁",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-31",
+   "url": "https://data.e-gov.go.jp/data/dataset/reconstruction_20170314_0003"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２０年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-31",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0020"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生涯学習施策に関する調査研究_平成26年度_平成26年度開かれた大学づくりに関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20220707_0006"
+  },
+  {
+   "query": "NPO法人",
+   "title": "内閣府の災害用備蓄食品の有効活用について（2021年5月27日～6月2日提供分）",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20220707_0093"
+  },
+  {
+   "query": "NPO法人",
+   "title": "内閣府の災害用備蓄食品の有効活用について（2021年5月27日～6月2日提供分）",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20220707_0060"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生涯学習施策に関する調査研究_平成27年度_平成27年度開かれた大学づくりに関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20220707_0007"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生涯学習施策に関する調査研究_平成25年度_平成25年度開かれた大学づくりに関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20220707_0005"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生涯学習施策に関する調査研究_平成29年度_平成29年度開かれた大学づくりに関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20220707_0008"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生涯学習施策に関する調査研究_平成24年度_平成24年度開かれた大学づくりに関する調査研究",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0869"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成１９年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0021"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２７年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20150708_0120"
+  },
+  {
+   "query": "NPO法人",
+   "title": "「生涯学習施策に関する調査研究～関係機関と連携した家庭教育支援の取組及び地域における家庭教育支援の実施状況について～」報告書（平成27年度）",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20200204_0005"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２３年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0017"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２４年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0016"
+  },
+  {
+   "query": "NPO法人",
+   "title": "予算執行監視チーム_第七回",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20140909_0327"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２８年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20160819_0002"
+  },
+  {
+   "query": "NPO法人",
+   "title": "国民生活白書_平成12年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20220707_0008"
+  },
+  {
+   "query": "NPO法人",
+   "title": "予算執行等に係る情報の公表　公共調達に関する公表",
+   "organization": "復興庁",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF",
+    "XLS"
+   ],
+   "modified": "2025-11-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/reconstruction_20201117_0005"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２６年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20150708_0121"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成１６年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0024"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２５年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0015"
+  },
+  {
+   "query": "NPO法人",
+   "title": "介護・高齢者福祉_地域包括ケアシステム_１．地域包括ケアシステムの実現へ向けて",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1149"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成２２年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0018"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成１８年版 首都圏白書",
+   "organization": "国土交通省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/mlit_20140919_0022"
+  },
+  {
+   "query": "NPO法人",
+   "title": "税制_平成23年度文部科学省税制改正の概要",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0116"
+  },
+  {
+   "query": "NPO法人",
+   "title": "平成14年度_平成１５年度環境省重点施策（平成１４年８月）",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-28",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20140904_0677"
+  },
+  {
+   "query": "NPO法人",
+   "title": "生活保護・福祉一般_生活困窮者自立支援制度_３．関連情報_参考資料（各種事務連絡など）",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1106"
+  },
+  {
+   "query": "NPO法人",
+   "title": "環境統計集_８章 環境対策全般_市民・NGO",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "XLS"
+   ],
+   "modified": "2026-01-22",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20140904_0940"
+  },
+  {
+   "query": "NPO法人",
+   "title": "障害者福祉_調査事業等の公募_2 障害者自立支援調査研究プロジェクト",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_1074"
+  },
+  {
+   "query": "NPO法人",
+   "title": "地域の経済(全文)_2008年",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0222"
+  },
+  {
+   "query": "NPO法人",
+   "title": "社会教育_公民館の振興_「コンソーシアムで地域の教育力向上を！」パンフレットについて",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0855"
+  },
+  {
+   "query": "NPO法人",
+   "title": "母子家庭の母の就業の支援に関する年次報告 平成20年度版",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20140917_0068"
+  },
+  {
+   "query": "NPO法人",
+   "title": "ESRI Discussion Paper No.124",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0302"
+  },
+  {
+   "query": "市民参加",
+   "title": "原子力白書（平成16年版)",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-13",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0496"
+  },
+  {
+   "query": "市民参加",
+   "title": "原子力白書（平成15年版)",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0498"
+  },
+  {
+   "query": "市民参加",
+   "title": "ESRI Discussion Paper No.260",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0166"
+  },
+  {
+   "query": "市民参加",
+   "title": "情報通信白書_平成27年版(2)",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20201117_0001"
+  },
+  {
+   "query": "市民参加",
+   "title": "原子力白書（平成17年版)",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0495"
+  },
+  {
+   "query": "市民参加",
+   "title": "情報通信白書_平成27年版(3)",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20201117_0002"
+  },
+  {
+   "query": "市民参加",
+   "title": "情報通信白書_平成27年版(1)",
+   "organization": "総務省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/soumu_20151130_0000"
+  },
+  {
+   "query": "市民参加",
+   "title": "昭和60年版 犯罪白書",
+   "organization": "法務省",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/moj_20140901_0025"
+  },
+  {
+   "query": "市民参加",
+   "title": "社会教育_図書館の振興_「地域の図書館サービス充実支援事業」に関する調査結果報告書（平成21年3月）",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0861"
+  },
+  {
+   "query": "市民参加",
+   "title": "自然環境保全基礎調査マスタープラン 令和５～14（2023～2032）年度",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-28",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20240301_0002"
+  },
+  {
+   "query": "市民参加",
+   "title": "平成13年度_平成１４年度環境省重点施策（平成１３年８月）",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-28",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20140904_0683"
+  },
+  {
+   "query": "市民参加",
+   "title": "原子力白書（平成18年版)",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0493"
+  },
+  {
+   "query": "市民参加",
+   "title": "低炭素社会の理想都市実現に向けた研究_日本建築学会_中村 勉_平成22年度_環境研究総合推進費終了成果報告書(E-0808)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0401"
+  },
+  {
+   "query": "市民参加",
+   "title": "第50回　ESRI－経済政策フォーラム\n「株式会社の図書館運営が地域を変える－公民連携の新たな1ページ－」",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-13",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20151013_0427"
+  },
+  {
+   "query": "市民参加",
+   "title": "原子力白書（平成19年版)",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-26",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0491"
+  },
+  {
+   "query": "市民参加",
+   "title": "交通安全白書_平成17年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0419"
+  },
+  {
+   "query": "市民参加",
+   "title": "有機フッ素化合物の環境負荷メカニズムの解明とその排出抑制に関する技術開発_東京都環境整備公社_高橋　明宏_平成23年度_環境研究総合推進費終了成果報告書(B-1002)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0285"
+  },
+  {
+   "query": "市民参加",
+   "title": "予算・決算の概要_平成17年度",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0717"
+  },
+  {
+   "query": "市民参加",
+   "title": "交通安全白書_平成16年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-07",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0421"
+  },
+  {
+   "query": "市民参加",
+   "title": "交通安全白書_平成15年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0423"
+  },
+  {
+   "query": "市民参加",
+   "title": "交通安全白書_平成13年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-13",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0427"
+  },
+  {
+   "query": "市民参加",
+   "title": "行政事業レビュー（令和4年度）_外務省",
+   "organization": "外務省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-13",
+   "url": "https://data.e-gov.go.jp/data/dataset/mofa_20221130_0006"
+  },
+  {
+   "query": "市民参加",
+   "title": "平成13年度_平成１４年度環境省重点施策（平成１３年１２月）",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-28",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20140904_0679"
+  },
+  {
+   "query": "市民参加",
+   "title": "平成13年度_平成１４年度環境省概算要求（案）の概要",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-10-28",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20140904_0684"
+  },
+  {
+   "query": "市民参加",
+   "title": "国際交流基金 中期計画･年度計画",
+   "organization": "外務省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-26",
+   "url": "https://data.e-gov.go.jp/data/dataset/mofa_20170207_0009"
+  },
+  {
+   "query": "市民参加",
+   "title": "交通安全白書_平成14年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0425"
+  },
+  {
+   "query": "市民参加",
+   "title": "予算_平成26年度",
+   "organization": "復興庁",
+   "license": null,
+   "formats": [
+    " ",
+    "PDF"
+   ],
+   "modified": "2023-04-18",
+   "url": "https://data.e-gov.go.jp/data/dataset/reconstruction_20170208_0002"
+  },
+  {
+   "query": "市民参加",
+   "title": "文部科学省における基本的な政策の立案・評価に関する調査研究_平成30年度",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-11",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20190516_0005"
+  },
+  {
+   "query": "市民参加",
+   "title": "MENU_ため池_ため池百選_桜の美しいため池",
+   "organization": "農林水産省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2025-04-11",
+   "url": "https://data.e-gov.go.jp/data/dataset/maff_20140918_0176"
+  },
+  {
+   "query": "市民参加",
+   "title": "原子力白書（平成21年版)",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0487"
+  },
+  {
+   "query": "市民参加",
+   "title": "予算_平成26年度",
+   "organization": "復興庁",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/reconstruction_20170314_0002"
+  },
+  {
+   "query": "市民参加",
+   "title": "福井県三方湖の自然再生に向けたウナギとコイ科魚類を指標とした総合的環境_東京大学_吉田　丈人_平成23年度_環境研究総合推進費終了成果報告書(D-0910)",
+   "organization": "環境省",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2025-10-27",
+   "url": "https://data.e-gov.go.jp/data/dataset/env_20170508_0307"
+  },
+  {
+   "query": "市民参加",
+   "title": "交通安全白書_平成24年版",
+   "organization": "内閣府",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-13",
+   "url": "https://data.e-gov.go.jp/data/dataset/cao_20140904_0405"
+  },
+  {
+   "query": "市民参加",
+   "title": "リスクコミュニケーションのモデル形成事業",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20150305_0102"
+  },
+  {
+   "query": "市民参加",
+   "title": "科学技術・学術審議会_研究計画・評価分科会_安全・安心科学技術及び社会連携委員会_リスクコミュニケーションの推進方策",
+   "organization": "文部科学省",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mext_20140912_0933"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第189回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0007"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第193回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0003"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第204回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-31",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20210527_0001"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第196回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-09",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20180907_0001"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第190回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-09",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0006"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第208回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20220509_0001"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第201回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20210222_0004"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第198回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    " ",
+    "HTML"
+   ],
+   "modified": "2023-06-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20191025_0002"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成26年版厚生労働白書_図表_第2部",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0215"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第192回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-08",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0004"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第177回での東日本大震災関連の内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20190201_0016"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成26年版厚生労働白書_図表_第1部_第3章",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-06-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0214"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成26年版厚生労働白書_図表_第1部_第2章_第2節",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-31",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0212"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第193回国会での提出条約",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0013"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成28年版厚生労働白書_本編図表バックデータ_資料編_第1部_第4章_第3節",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-06-01",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20170209_0011"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第197回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-05",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20190201_0002"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第200回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20200123_0001"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第210回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20221124_0001"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成27年版厚生労働白書_本編図表バックデータ_資料編_第1部_第1章_第3節_3",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-06-09",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20160630_0008"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成27年版厚生労働白書_本編図表バックデータ_資料編_第1部_第1章_第3節_1",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20160630_0006"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第201回国会での提出条約",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-06",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20210222_0007"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成27年版厚生労働白書_本編図表バックデータ_資料編_第1部_第1章_第3節_2",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20160630_0007"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第189回国会での提出条約",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0017"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成27年版厚生労働白書_本編図表バックデータ_資料編_第1部_第2章",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20160630_0011"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成26年版厚生労働白書_図表_第1部_第2章_第3節",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-31",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20151019_0213"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成２３年に係る東日本大震災関連の政令",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20190201_0025"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成28年版厚生労働白書_本編図表バックデータ_資料編_第1部_第1章_第2節",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20170209_0005"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "金融庁の１年_平成28事務年度",
+   "organization": "金融庁",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-05-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/fsa_20210222_0004"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第191回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0005"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第190回国会での提出条約",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-14",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20181122_0016"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第180回での東日本大震災関連の内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-02",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20190201_0018"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第204回国会での提出条約",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-31",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20210527_0002"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第196回国会での提出条約",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-05-29",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20180907_0002"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第47回　個人情報保護委員会",
+   "organization": "個人情報保護委員会",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-03-30",
+   "url": "https://data.e-gov.go.jp/data/dataset/ppc_20191028_0019"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "入札公告等_一般競争入札公告_平成30年度_(2)政府調達案件以外",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [],
+   "modified": "2026-06-19",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20180312_0002"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第20回　個人情報保護委員会",
+   "organization": "個人情報保護委員会",
+   "license": null,
+   "formats": [
+    "PDF"
+   ],
+   "modified": "2023-04-25",
+   "url": "https://data.e-gov.go.jp/data/dataset/ppc_20161206_0010"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "入札公告等_一般競争入札公告_令和元年度_(2)政府調達案件以外",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2026-06-19",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20190201_0034"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成28年版厚生労働白書_本編図表バックデータ_資料編_第1部_第2章",
+   "organization": "厚生労働省",
+   "license": null,
+   "formats": [
+    "GIF",
+    "HTML",
+    "XLS"
+   ],
+   "modified": "2023-05-26",
+   "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20170209_0007"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "平成２４年に係る東日本大震災関連の政令",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML",
+    "PDF"
+   ],
+   "modified": "2023-06-08",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20190201_0027"
+  },
+  {
+   "query": "パブリックコメント",
+   "title": "第203回国会での内閣提出法律案",
+   "organization": "内閣法制局",
+   "license": null,
+   "formats": [
+    "HTML"
+   ],
+   "modified": "2023-06-13",
+   "url": "https://data.e-gov.go.jp/data/dataset/clb_20210222_0002"
+  }
+ ]
+}

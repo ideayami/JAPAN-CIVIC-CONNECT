@@ -24,7 +24,7 @@ test('追加実データUIと出典表示がある', () => {
   assert.match(main, /public-comment-results\.json/);
   assert.match(main, /civic-statistics\.json/);
   assert.match(main, /datagojp-catalog\.json/);
-  assert.match(main, /215件/);
+  assert.match(main, /213件/);
   assert.match(main, /7,524/);
 });
 
@@ -39,4 +39,10 @@ test('結果公示フィルター・並び替えと自治体CSVがある', () =>
   assert.match(main, /すべてのカテゴリー/);
   assert.match(main, /japan-civic-connect-municipalities\.csv/);
   assert.match(main, /絞り込み結果をCSVで保存/);
+});
+
+test('2026-12-21更新データと締切フィルターがある', () => {
+  assert.match(main, /77件/);
+  assert.match(main, /153件/);
+  assert.match(main, /締切まで7日以内/);
 });
