@@ -41,8 +41,13 @@ test('結果公示フィルター・並び替えと自治体CSVがある', () =>
   assert.match(main, /絞り込み結果をCSVで保存/);
 });
 
-test('2026-12-21更新データと締切フィルターがある', () => {
+test('2026-12-22更新データと締切フィルターがある', () => {
   assert.match(main, /77件/);
-  assert.match(main, /153件/);
+  assert.match(main, /210件/);
   assert.match(main, /締切まで7日以内/);
+});
+test('意見募集・結果公示CSVとカタログ検索語フィルターがある', () => {
+  assert.match(main, /japan-civic-connect-public-comments\.csv/);
+  assert.match(main, /japan-civic-connect-public-comment-results\.csv/);
+  assert.match(main, /すべての検索語/);
 });
